@@ -95,3 +95,6 @@ export const notificacoesIniciais = [
   { id: 4, chamado: 1042, cor: "verde", titulo: "Chamado #1042 resolvido", texto: "Redefinição de senha do e-mail concluída.", data: "09/11, 14:10", lida: true, link: "/chamados/1042" },
 ];
 
+export const contaInicial = { email: "suporte@ajudai.com", senha: "ajudai123" };
+export const usuarioInicial = { nome: "", telefone: "", email: "suporte@ajudai.com", setor: "Suporte de TI" };
+export const configuracoesIniciais = { emailNovos: true, emailAtualizacoes: true, resumoDiario: false, duasEtapas: false, idioma: "Português (Brasil)" };

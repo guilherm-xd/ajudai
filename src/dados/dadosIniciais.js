@@ -81,3 +81,17 @@ export const tecnicosIniciais = [
   email: `${nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(" ", ".")}@empresa.com.br`,
 }));
 
+export const solicitacoesIniciais = [
+  { id: 1, nome: "Thiago Mendes", email: "thiago.mendes@empresa.com.br", setor: "Operações", especialidade: "Rede", data: "Hoje, 08:15", status: "Pendente" },
+  { id: 2, nome: "Larissa Duarte", email: "larissa.duarte@empresa.com.br", setor: "Comercial", especialidade: "Software", data: "Ontem, 16:40", status: "Pendente" },
+  { id: 3, nome: "Bruno Teixeira", email: "bruno.teixeira@empresa.com.br", setor: "Financeiro", especialidade: "Hardware", data: "08/11, 10:05", status: "Aprovada" },
+  { id: 4, nome: "Paula Ribeiro", email: "paula.ribeiro@empresa.com.br", setor: "Marketing", especialidade: "Acesso", data: "07/11, 14:22", status: "Recusada" },
+];
+
+export const notificacoesIniciais = [
+  { id: 1, chamado: 1047, cor: "vermelho", titulo: "Novo chamado de prioridade crítica", texto: "Chamado #1047 · Sem acesso ao sistema de ponto.", data: "Hoje, 08:40", lida: false, link: "/chamados/1047" },
+  { id: 2, chamado: 1046, cor: "azulPetroleo", titulo: "Novo chamado de hardware", texto: "Chamado #1046 · Solicitação de mouse e teclado novos.", data: "Ontem, 17:55", lida: false, link: "/chamados/1046" },
+  { id: 3, chamado: 1044, cor: "verde", titulo: "Chamado #1044 resolvido", texto: "A instalação do pacote Office foi concluída.", data: "Ontem, 11:03", lida: true, link: "/chamados/1044" },
+  { id: 4, chamado: 1042, cor: "verde", titulo: "Chamado #1042 resolvido", texto: "Redefinição de senha do e-mail concluída.", data: "09/11, 14:10", lida: true, link: "/chamados/1042" },
+];
+

@@ -40,3 +40,24 @@ const listaChamados = [
   [1025, "Novo colaborador precisa de acessos", "Acesso", "Beatriz Nogueira", "Alta", "Resolvido", "01/11, 11:50", "Recursos Humanos"],
 ];
 
+export const chamadosIniciais = listaChamados.map(([id, titulo, categoria, solicitante, prioridade, status, abertura, setor]) => ({
+  id,
+  titulo,
+  categoria,
+  solicitante,
+  prioridade,
+  status,
+  abertura,
+  setor,
+  patrimonio: "",
+  responsavel: responsavelPorCategoria[categoria],
+  descricao: `${solicitante} relatou o seguinte problema: ${titulo.toLowerCase()}. O atendimento está sendo acompanhado pela equipe de ${categoria.toLowerCase()}.`,
+  atividades: [
+    { tipo: "abertura", texto: `${solicitante} abriu o chamado`, data: abertura },
+    { tipo: "atribuicao", texto: `Atribuído a ${responsavelPorCategoria[categoria]}`, data: abertura },
+    ...(status === "Resolvido" || status === "Fechado"
+      ? [{ tipo: "status", texto: `Status alterado de Em andamento para ${status}`, data: abertura }]
+      : []),
+  ],
+}));
+

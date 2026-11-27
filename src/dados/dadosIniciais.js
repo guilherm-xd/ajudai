@@ -61,3 +61,23 @@ export const chamadosIniciais = listaChamados.map(([id, titulo, categoria, solic
   ],
 }));
 
+export const tecnicosIniciais = [
+  [1, "Sofia Alvarez", "Impressão", "Disponível", 24],
+  [2, "Rafael Souza", "Hardware", "Em atendimento", 20],
+  [3, "Juliana Alves", "Rede", "Disponível", 18],
+  [4, "Pedro Rocha", "Software", "Em atendimento", 15],
+  [5, "Lucas Martins", "Acesso", "Disponível", 14],
+  [6, "Beatriz Nogueira", "Rede", "Disponível", 12],
+  [7, "Mariana Costa", "Impressão", "Em atendimento", 22],
+  [8, "Camila Ferreira", "Hardware", "Disponível", 9],
+  [9, "Diego Santos", "Software", "Disponível", 11],
+  [10, "Aline Prado", "Acesso", "Em atendimento", 8],
+].map(([id, nome, especialidade, disponibilidade, resolvidosAnteriores]) => ({
+  id,
+  nome,
+  especialidade,
+  disponibilidade,
+  resolvidosAnteriores,
+  email: `${nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(" ", ".")}@empresa.com.br`,
+}));
+

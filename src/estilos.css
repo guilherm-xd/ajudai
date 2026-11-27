@@ -167,3 +167,80 @@ svg {
   border: 2px solid var(--painel);
 }
 
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 22px 4px 24px;
+}
+.cabecalho.folga {
+  margin-bottom: 24px;
+}
+h1 {
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.3px;
+}
+h2 {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+.sub {
+  margin-top: 6px;
+  color: var(--suave);
+}
+.migalha {
+  display: block;
+  margin: 22px 4px 0;
+  font-size: 14px;
+  color: var(--suave);
+}
+.migalha a {
+  color: var(--tinta);
+  text-decoration: underline;
+}
+.migalha + .cabecalho {
+  margin-top: 12px;
+}
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 32px;
+  border-radius: 26px;
+  background: var(--painel);
+  white-space: nowrap;
+}
+.botao.escuro {
+  background: var(--tinta);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(17, 19, 24, 0.28);
+}
+.botao.branco {
+  background: #fff;
+}
+.botao.perigo {
+  background: var(--vermelho);
+  color: #fff;
+}
+.botao.vazio {
+  background: none;
+}
+.botao.bloco {
+  width: 100%;
+}
+.sublinhado {
+  text-decoration: underline;
+}
+.suave {
+  color: var(--suave);
+}
+.mini {
+  font-size: 13px;
+}
+

@@ -14,3 +14,7 @@ function useArmazenamento(chave, valorInicial) {
     localStorage.setItem(chave, JSON.stringify(valor));
   }, [chave, valor]);
 
+  return [valor, setValor];
+}
+
+export default useArmazenamento;

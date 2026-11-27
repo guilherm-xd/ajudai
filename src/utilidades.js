@@ -26,3 +26,19 @@ export function porPagina(lista, pagina, tamanho) {
   return lista.slice((pagina - 1) * tamanho, pagina * tamanho);
 }
 
+export function baixarArquivo(nomeArquivo, conteudo, tipo) {
+  const blob = new Blob([conteudo], { type: tipo });
+  const endereco = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = endereco;
+  link.download = nomeArquivo;
+  link.click();
+  URL.revokeObjectURL(endereco);
+}
+
+export function agora() {
+  const data = new Date();
+  const hora = String(data.getHours()).padStart(2, "0");
+  const minuto = String(data.getMinutes()).padStart(2, "0");
+  return `Hoje, ${hora}:${minuto}`;
+}

@@ -1,0 +1,83 @@
+@font-face {
+  font-family: "SF Pro";
+  src: url("/fonts/SF-Pro-Text-Regular.otf") format("opentype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "SF Pro";
+  src: url("/fonts/SF-Pro-Text-Semibold.otf") format("opentype");
+  font-weight: 600;
+}
+
+:root {
+  --fundo: #c4c7cc;
+  --painel: #f3f4f6;
+  --branco: #fff;
+  --tinta: #111318;
+  --suave: #4b5563;
+  --linha: #e5e9ef;
+  --azul: #2f6bff;
+  --azulEscuro: #1747c7;
+  --verde: #16a34a;
+  --verdeEscuro: #166534;
+  --rosa: #e11d74;
+  --vermelho: #b00020;
+  --alerta: #805000;
+  --urgente: #a70050;
+  --fonte:
+    "SF Pro Display", "SF Pro Text", "SF Pro", -apple-system,
+    BlinkMacSystemFont, system-ui, sans-serif;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: var(--fundo);
+  color: var(--tinta);
+  font: 15px/1.3 var(--fonte);
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+}
+button,
+select,
+label {
+  cursor: pointer;
+}
+ul {
+  list-style: none;
+}
+svg {
+  display: block;
+}
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+.pular {
+  position: absolute;
+  left: -999px;
+}
+.pular:focus {
+  left: 16px;
+  top: 16px;
+  background: var(--tinta);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 99px;
+  z-index: 9;
+}
+

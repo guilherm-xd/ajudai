@@ -12,3 +12,17 @@ export function pegarIniciais(nome) {
   return partes.length === 1 ? partes[0][0].toUpperCase() : (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
 }
 
+export function emailValido(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+export function classeSelo(disponibilidade) {
+  if (disponibilidade === "Disponível") return "ok";
+  if (disponibilidade === "Em atendimento") return "ocupado";
+  return "fora";
+}
+
+export function porPagina(lista, pagina, tamanho) {
+  return lista.slice((pagina - 1) * tamanho, pagina * tamanho);
+}
+

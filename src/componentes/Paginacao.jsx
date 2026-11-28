@@ -24,3 +24,4 @@ function Paginacao({ pagina, totalPaginas, aoMudar }) {
   );
 }
 
+export default Paginacao;

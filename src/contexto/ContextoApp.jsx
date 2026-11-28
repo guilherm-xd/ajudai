@@ -57,3 +57,18 @@ export function ProvedorApp({ children }) {
     );
   }
 
+  const valores = {
+    alterarChamado,
+    chamados, setChamados,
+    tecnicos, setTecnicos,
+    solicitacoes, setSolicitacoes,
+    notificacoes, setNotificacoes,
+    conta, setConta,
+    usuario, setUsuario,
+    configuracoes, setConfiguracoes,
+    logado, setLogado,
+    tema, alternarTema,
+    aviso, setAviso,
+    adicionarNotificacao,
+  };
+

@@ -16,3 +16,17 @@ function Layout() {
   const local = useLocation();
   const navegar = useNavigate();
 
+  useEffect(() => {
+    setGavetaAberta(false);
+    window.scrollTo(0, 0);
+  }, [local.pathname]);
+
+  if (!logado) return <Navigate to="/login" replace />;
+
+  const temNaoLidas = notificacoes.some((notificacao) => !notificacao.lida);
+
+  function sair() {
+    setLogado(false);
+    navegar("/login");
+  }
+

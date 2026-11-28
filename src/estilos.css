@@ -699,3 +699,72 @@ h2 {
   color: var(--tinta);
 }
 
+.tabelaCartao {
+  padding: 12px;
+}
+.tabela {
+  display: grid;
+  font-size: 15px;
+}
+.tabela [role="row"] {
+  display: grid;
+  grid-template-columns: var(--cols);
+  align-items: center;
+  min-height: 56px;
+  border-top: 1px solid var(--linha);
+}
+.tabela [role="row"] > * {
+  padding: 0 16px;
+}
+.tabela [role="row"].cab {
+  min-height: 50px;
+  border-top: 0;
+  font-size: 13px;
+  color: var(--suave);
+}
+.tabela .pessoa {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tabela b {
+  font-weight: 700;
+  font-size: 13px;
+}
+.tabela .data {
+  color: var(--suave);
+}
+.rodapeTabela {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 16px 8px;
+  color: var(--suave);
+}
+.paginas {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.paginas a,
+.paginas span {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 22px;
+  background: var(--painel);
+  font-size: 14px;
+  color: var(--tinta);
+}
+.paginas a[aria-current] {
+  background: var(--tinta);
+  color: #fff;
+  padding: 0;
+}
+.paginas .off {
+  opacity: 0.5;
+  color: var(--suave);
+}
+

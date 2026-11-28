@@ -28,3 +28,17 @@ export function ProvedorApp({ children }) {
   const [tema, setTema] = useArmazenamento("ajudaiTema", "claro");
   const [aviso, setAviso] = useState("");
 
+  useEffect(() => {
+    document.documentElement.dataset.tema = tema;
+  }, [tema]);
+
+  useEffect(() => {
+    if (!aviso) return;
+    const temporizador = setTimeout(() => setAviso(""), 3000);
+    return () => clearTimeout(temporizador);
+  }, [aviso]);
+
+  function alternarTema() {
+    setTema(tema === "claro" ? "escuro" : "claro");
+  }
+

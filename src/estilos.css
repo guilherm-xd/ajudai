@@ -925,3 +925,77 @@ h2 {
   background: var(--tinta);
 }
 
+.cartao.numerico {
+  height: 135px;
+  padding: 20px 22px;
+}
+.numerico p:first-child {
+  font-size: 16px;
+  color: var(--suave);
+}
+.numerico .numero {
+  margin-top: 4px;
+  font-size: 48px;
+}
+.numerico p:last-child {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--suave);
+}
+.equipe .cartao {
+  margin-top: 0;
+}
+.blocoResumo {
+  margin-bottom: 20px;
+}
+.filtros.compacto {
+  padding: 14px 16px;
+}
+.filtros.compacto .limpar {
+  font-size: 13px;
+}
+.tabela.equipeTab [role="row"] {
+  min-height: 72px;
+}
+.tabela.equipeTab .pessoa {
+  gap: 12px;
+}
+.tabela.equipeTab .avatar {
+  width: 38px;
+  height: 38px;
+}
+.tabela.equipeTab .nome {
+  font-size: 16px;
+}
+.tabela.equipeTab .email {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--suave);
+}
+.tabela.equipeTab .num {
+  font-size: 16px;
+  text-align: center;
+}
+.selo {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.selo.ok {
+  background: #dcfce7;
+  color: var(--verdeEscuro);
+}
+.selo.ocupado {
+  background: #fde0ee;
+  color: var(--urgente);
+}
+.selo.fora {
+  background: #e8ebf0;
+  color: #374151;
+}
+

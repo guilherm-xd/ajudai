@@ -72,3 +72,5 @@ export function ProvedorApp({ children }) {
     adicionarNotificacao,
   };
 
+  return <ContextoApp.Provider value={valores}>{children}</ContextoApp.Provider>;
+}

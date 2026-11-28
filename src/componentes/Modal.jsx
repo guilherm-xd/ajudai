@@ -27,3 +27,4 @@ function Modal({ titulo, texto, textoConfirmar, perigo, aoConfirmar, aoCancelar 
   );
 }
 
+export default Modal;

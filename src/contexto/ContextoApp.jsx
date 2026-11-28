@@ -12,3 +12,19 @@ import {
 
 const ContextoApp = createContext(null);
 
+export function usarApp() {
+  return useContext(ContextoApp);
+}
+
+export function ProvedorApp({ children }) {
+  const [chamados, setChamados] = useArmazenamento("ajudaiChamados", chamadosIniciais);
+  const [tecnicos, setTecnicos] = useArmazenamento("ajudaiTecnicos", tecnicosIniciais);
+  const [solicitacoes, setSolicitacoes] = useArmazenamento("ajudaiSolicitacoes", solicitacoesIniciais);
+  const [notificacoes, setNotificacoes] = useArmazenamento("ajudaiNotificacoes", notificacoesIniciais);
+  const [conta, setConta] = useArmazenamento("ajudaiConta", contaInicial);
+  const [usuario, setUsuario] = useArmazenamento("ajudaiUsuario", usuarioInicial);
+  const [configuracoes, setConfiguracoes] = useArmazenamento("ajudaiConfiguracoes", configuracoesIniciais);
+  const [logado, setLogado] = useArmazenamento("ajudaiLogado", false);
+  const [tema, setTema] = useArmazenamento("ajudaiTema", "claro");
+  const [aviso, setAviso] = useState("");
+

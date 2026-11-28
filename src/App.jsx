@@ -25,3 +25,38 @@ import Configuracoes from "./paginas/Configuracoes";
 import Notificacoes from "./paginas/Notificacoes";
 import NaoEncontrada from "./paginas/NaoEncontrada";
 
+function App() {
+  return (
+    <>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/esqueci-senha" element={<EsqueciSenha />} />
+        <Route path="/redefinir-senha" element={<RedefinirSenha />} />
+        <Route path="/cadastro" element={<Cadastro />} />
+        <Route element={<Layout />}>
+          <Route path="/" element={<Inicio />} />
+          <Route path="/chamados" element={<ListaChamados />} />
+          <Route path="/chamados/novo" element={<NovoChamado />} />
+          <Route path="/chamados/aberto/:id" element={<ChamadoAberto />} />
+          <Route path="/chamados/:id" element={<DetalheChamado />} />
+          <Route path="/chamados/:id/editar" element={<EditarChamado />} />
+          <Route path="/chamados/:id/resolver" element={<ResolverChamado />} />
+          <Route path="/equipe" element={<Equipe />} />
+          <Route path="/equipe/convidar" element={<ConvidarTecnico />} />
+          <Route path="/equipe/solicitacoes" element={<Solicitacoes />} />
+          <Route path="/equipe/solicitacoes/:id" element={<RevisarSolicitacao />} />
+          <Route path="/equipe/:id" element={<PerfilTecnico />} />
+          <Route path="/relatorios" element={<Relatorios />} />
+          <Route path="/perfil" element={<Perfil />} />
+          <Route path="/seguranca" element={<Seguranca />} />
+          <Route path="/seguranca/senha" element={<AlterarSenha />} />
+          <Route path="/configuracoes" element={<Configuracoes />} />
+          <Route path="/notificacoes" element={<Notificacoes />} />
+        </Route>
+        <Route path="*" element={<NaoEncontrada />} />
+      </Routes>
+      <Aviso />
+    </>
+  );
+}
+

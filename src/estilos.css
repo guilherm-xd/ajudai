@@ -768,3 +768,160 @@ h2 {
   color: var(--suave);
 }
 
+.corpoDetalhe {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  align-items: start;
+}
+.coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.cartao.largo {
+  padding: 28px;
+}
+.coluna .cartao {
+  margin: 0;
+}
+.textoCorpo {
+  margin-top: 14px;
+  line-height: 1.1;
+  color: #2d3340;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 10px;
+}
+.acoesChamado {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0 28px;
+}
+.hist {
+  margin-top: 18px;
+}
+.hist li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 16px;
+  padding-bottom: 21px;
+}
+.hist li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 38px;
+  bottom: 2px;
+  width: 2px;
+  background: #d1d5db;
+}
+.hist .bola {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e8ebf0;
+  font-size: 18px;
+}
+.hist .bola svg {
+  width: 20px;
+  height: 20px;
+}
+.bola.amarelo {
+  background: #fff0c9;
+  color: var(--alerta);
+}
+.bola.rosaClaro {
+  background: #fde0ee;
+  color: var(--urgente);
+}
+.bola.azul {
+  background: var(--azul);
+  color: #fff;
+}
+.hist small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--suave);
+}
+.hist .balao {
+  margin-top: 12px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: var(--painel);
+  color: #2d3340;
+}
+.de {
+  color: var(--alerta);
+}
+.para {
+  color: var(--urgente);
+}
+.detalhes dt {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--suave);
+}
+.detalhes dd {
+  margin-top: 2px;
+}
+.detalhes h2 {
+  margin-bottom: 4px;
+}
+.caixa {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 24px;
+  background: var(--painel);
+}
+.caixa small {
+  display: block;
+  font-size: 13px;
+  color: var(--suave);
+}
+.caixa strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 30px;
+  font-weight: 300;
+}
+.area {
+  display: block;
+  width: 100%;
+  min-height: 128px;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 28px;
+  background: var(--painel);
+  resize: vertical;
+}
+.fimComentario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+.marcar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.marcar input {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: #d1d5db;
+}
+.marcar input:checked {
+  background: var(--tinta);
+}
+

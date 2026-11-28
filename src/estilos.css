@@ -329,3 +329,122 @@ h2 {
   text-align: center;
 }
 
+.cartao.indicador {
+  display: flex;
+  flex-direction: column;
+  height: 240px;
+}
+.indicador .topoCartao {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.indicador .topoCartao h2 {
+  font-size: 18px;
+  line-height: 1;
+  flex: 1;
+  max-width: 100px;
+}
+.indicador .topoCartao a.disco {
+  margin-left: auto;
+}
+.disco {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--painel);
+  font-size: 18px;
+  flex: none;
+}
+.disco.verde {
+  background: var(--verde);
+}
+.disco.azul {
+  background: var(--azul);
+}
+.disco.rosa {
+  background: var(--rosa);
+}
+.numero {
+  font-size: 52px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  margin-top: 24px;
+}
+.rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  font-size: 14px;
+  color: var(--suave);
+}
+.pilula {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: var(--painel);
+  font-size: 14px;
+  color: var(--tinta);
+}
+.pilula.selecao {
+  width: auto;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background-image: none;
+  font-size: 14px;
+  text-align: center;
+}
+.pilula.grande {
+  height: 44px;
+  width: 136px;
+  border-radius: 22px;
+  font-size: 15px;
+}
+.pessoas {
+  display: flex;
+  gap: 8px;
+}
+.pessoas > * {
+  width: 44px;
+  height: 44px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--azul);
+}
+.avatar svg {
+  width: 100%;
+  height: 100%;
+}
+.avAzul {
+  background: var(--azul);
+}
+.avVerde {
+  background: #137a3c;
+}
+.avRosa {
+  background: #b5185f;
+}
+.avPreto {
+  background: var(--tinta);
+}
+.avRoxo {
+  background: #6d4ae0;
+}
+.pessoas .avatar {
+  width: 44px;
+  height: 44px;
+}
+

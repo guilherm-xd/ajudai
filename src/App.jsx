@@ -1,0 +1,27 @@
+import { Routes, Route } from "react-router-dom";
+import Layout from "./componentes/Layout";
+import Aviso from "./componentes/Aviso";
+import Login from "./paginas/Login";
+import EsqueciSenha from "./paginas/EsqueciSenha";
+import RedefinirSenha from "./paginas/RedefinirSenha";
+import Cadastro from "./paginas/Cadastro";
+import Inicio from "./paginas/Inicio";
+import ListaChamados from "./paginas/ListaChamados";
+import NovoChamado from "./paginas/NovoChamado";
+import ChamadoAberto from "./paginas/ChamadoAberto";
+import DetalheChamado from "./paginas/DetalheChamado";
+import EditarChamado from "./paginas/EditarChamado";
+import ResolverChamado from "./paginas/ResolverChamado";
+import Equipe from "./paginas/Equipe";
+import PerfilTecnico from "./paginas/PerfilTecnico";
+import ConvidarTecnico from "./paginas/ConvidarTecnico";
+import Solicitacoes from "./paginas/Solicitacoes";
+import RevisarSolicitacao from "./paginas/RevisarSolicitacao";
+import Relatorios from "./paginas/Relatorios";
+import Perfil from "./paginas/Perfil";
+import Seguranca from "./paginas/Seguranca";
+import AlterarSenha from "./paginas/AlterarSenha";
+import Configuracoes from "./paginas/Configuracoes";
+import Notificacoes from "./paginas/Notificacoes";
+import NaoEncontrada from "./paginas/NaoEncontrada";
+

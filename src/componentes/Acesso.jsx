@@ -24,3 +24,4 @@ function Acesso({ titulo, texto, children }) {
   );
 }
 
+export default Acesso;

@@ -42,3 +42,18 @@ export function ProvedorApp({ children }) {
     setTema(tema === "claro" ? "escuro" : "claro");
   }
 
+  function adicionarNotificacao(titulo, texto, link) {
+    const nova = { id: Date.now(), titulo, texto, data: "Agora", lida: false, link };
+    setNotificacoes((anteriores) => [nova, ...anteriores]);
+  }
+
+  function alterarChamado(id, alteracoes, atividade) {
+    setChamados((anteriores) =>
+      anteriores.map((chamado) =>
+        chamado.id === id
+          ? { ...chamado, ...alteracoes, atividades: atividade ? [...chamado.atividades, atividade] : chamado.atividades }
+          : chamado
+      )
+    );
+  }
+

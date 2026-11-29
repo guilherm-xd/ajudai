@@ -64,3 +64,19 @@ function Inicio() {
   const [visao, setVisao] = useState("Diário");
   const [dia, setDia] = useState("Qua");
 
+  const validos = chamados.filter((chamado) => chamado.status !== "Cancelado");
+  const abertos = validos.filter((chamado) => ["Aberto", "Em andamento", "Aguardando"].includes(chamado.status));
+  const resolvidos = validos.filter((chamado) => ["Resolvido", "Fechado"].includes(chamado.status));
+  const emAndamento = validos.filter((chamado) => chamado.status === "Em andamento").length;
+  const aguardando = validos.filter((chamado) => chamado.status === "Aguardando").length;
+  const novos = validos.filter((chamado) => chamado.status === "Aberto").length;
+  const total = validos.length;
+
+  const fatias = [
+    { nome: "Resolvidos", valor: resolvidos.length, cor: "#12a94d" },
+    { nome: "Em andamento", valor: emAndamento, cor: "#e11d74" },
+    { nome: "Aguardando", valor: aguardando, cor: "#2f6bff" },
+    { nome: "Abertos", valor: novos, cor: "#f5b301" },
+  ];
+  const classesBarra = ["", "rosa", "azul", ""];
+

@@ -80,3 +80,19 @@ function Inicio() {
   ];
   const classesBarra = ["", "rosa", "azul", ""];
 
+  const categoriasResumo = [
+    { nome: "Hardware", cor: "var(--rosa)", fundo: "#ff4da6", claro: "#ffd0ea" },
+    { nome: "Software", cor: "var(--azul)", fundo: "#5b86ff", claro: "#d3dfff" },
+    { nome: "Rede", cor: "var(--verde)", fundo: "#2cc060", claro: "#c8eed8" },
+  ].map((categoria) => {
+    const daCategoria = validos.filter((chamado) => chamado.categoria === categoria.nome);
+    const feitos = daCategoria.filter((chamado) => ["Resolvido", "Fechado"].includes(chamado.status)).length;
+    const percentual = daCategoria.length === 0 ? 0 : Math.round((feitos / daCategoria.length) * 100);
+    return { ...categoria, percentual };
+  });
+  const mediaResolucao = total === 0 ? 0 : Math.round((resolvidos.length / total) * 100);
+
+  const slaEmRisco = abertos.filter((chamado) => ["Crítica", "Alta"].includes(chamado.prioridade)).length;
+  const serie = tendencias[visao];
+  const indiceDia = diasSemana.indexOf(dia);
+

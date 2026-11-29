@@ -1224,3 +1224,72 @@ select.entrada {
   color: #2d3340;
 }
 
+.perfil {
+  display: grid;
+  grid-template-columns: 850fr 418fr;
+  gap: 20px;
+  align-items: start;
+}
+.perfil .cartao {
+  margin: 0;
+}
+.perfil .entrada {
+  height: 44px;
+  border-radius: 22px;
+  font-size: 15px;
+}
+.perfil .rotulo {
+  font-size: 14px;
+  margin-bottom: 6px;
+  display: block;
+  color: var(--tinta);
+}
+.perfil .par {
+  margin-top: 16px;
+}
+.perfil h2 {
+  margin-bottom: 4px;
+}
+.perfil .nota {
+  display: block;
+  margin-top: 16px;
+  padding: 13px 13px;
+  border-radius: 16px;
+}
+.perfil .botoes {
+  display: flex;
+  gap: 20px;
+  margin-top: 16px;
+}
+.perfil .botao {
+  height: 44px;
+  padding: 0 44px;
+}
+.perfil .botao.escuro {
+  flex: 0 0 310px;
+}
+.chave {
+  display: grid;
+  grid-template-columns: 161px 1fr;
+  gap: 6px;
+  margin-top: 16px;
+  align-items: baseline;
+}
+.chave dt {
+  font-size: 14px;
+  color: var(--suave);
+}
+.chave dd {
+  font-size: 16px;
+}
+.perfil .lateral .botao {
+  margin-top: 16px;
+  width: 100%;
+}
+.perfil .lateral .botao + .botao {
+  margin-top: 12px;
+}
+.semPad {
+  margin-left: 0;
+}
+

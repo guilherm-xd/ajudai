@@ -43,3 +43,24 @@ function Rosca({ fatias, total }) {
   );
 }
 
+function GraficoLinhas({ abertos, resolvidos }) {
+  const maximo = Math.max(...abertos, ...resolvidos) * 1.15;
+  function pontos(serie) {
+    return serie.map((valor, indice) => `${40 + indice * 80},${170 - (valor / maximo) * 150}`).join(" ");
+  }
+  return (
+    <svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points={pontos(abertos)} fill="none" stroke="#e11d74" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points={pontos(resolvidos)} fill="none" stroke="#2f6bff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Inicio() {
+  const { chamados, tecnicos } = usarApp();
+  const [modo, setModo] = useState("soma");
+  const [periodoAbertos, setPeriodoAbertos] = useState("Mensal");
+  const [periodoResolvidos, setPeriodoResolvidos] = useState("Mensal");
+  const [visao, setVisao] = useState("Diário");
+  const [dia, setDia] = useState("Qua");
+

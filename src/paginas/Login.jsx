@@ -32,3 +32,30 @@ function Login() {
     navegar("/");
   }
 
+  return (
+    <Acesso titulo="Resolva mais rápido, com menos esforço." texto="Abra chamados, acompanhe o andamento e fale com o suporte em um só lugar.">
+      <form className="formularioLogin" style={{ margin: 0, padding: 0, width: "100%", minHeight: 0, flex: 1 }} onSubmit={enviar} noValidate>
+        <h2>Entrar</h2>
+        {erro && <p className="alertaErro" role="alert">{erro}</p>}
+        <div>
+          <label className="rotulo" htmlFor="campoEmail">E-mail</label>
+          <input className={`entrada ${erro ? "invalida" : ""}`} id="campoEmail" type="email" placeholder="nome@empresa.com.br" value={email} onChange={(evento) => setEmail(evento.target.value)} />
+        </div>
+        <div>
+          <label className="rotulo" htmlFor="campoSenha">Senha</label>
+          <input className={`entrada ${erro ? "invalida" : ""}`} id="campoSenha" type="password" placeholder="Digite sua senha" value={senha} onChange={(evento) => setSenha(evento.target.value)} />
+        </div>
+        <div className="linhaLogin">
+          <label className="marcar">
+            <input type="checkbox" checked={lembrar} onChange={(evento) => setLembrar(evento.target.checked)} />
+            Lembrar de mim
+          </label>
+          <Link className="sublinhado" to="/esqueci-senha">Esqueci a senha</Link>
+        </div>
+        <button className="botao escuro bloco" type="submit">Entrar</button>
+        <p className="rodapeLogin">Não tem acesso? <Link to="/cadastro">Solicitar cadastro</Link></p>
+      </form>
+    </Acesso>
+  );
+}
+

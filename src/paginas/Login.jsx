@@ -12,3 +12,23 @@ function Login() {
   const [erro, setErro] = useState("");
   const navegar = useNavigate();
 
+  if (logado) return <Navigate to="/" replace />;
+
+  function enviar(evento) {
+    evento.preventDefault();
+    if (!emailValido(email.trim())) {
+      setErro("Digite um e-mail válido.");
+      return;
+    }
+    if (senha.length < 6) {
+      setErro("A senha deve ter pelo menos 6 caracteres.");
+      return;
+    }
+    if (email.trim().toLowerCase() !== conta.email || senha !== conta.senha) {
+      setErro("Dados inválidos. Confira seu e-mail e sua senha.");
+      return;
+    }
+    setLogado(true);
+    navegar("/");
+  }
+

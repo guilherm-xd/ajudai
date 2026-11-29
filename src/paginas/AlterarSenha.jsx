@@ -50,3 +50,4 @@ function AlterarSenha() {
   );
 }
 
+export default AlterarSenha;

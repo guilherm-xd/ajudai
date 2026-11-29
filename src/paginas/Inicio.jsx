@@ -149,3 +149,30 @@ function Inicio() {
         </section>
       </div>
 
+      <div className="painelInicio">
+        <section className="cartao fluxo">
+          <div className="catTopo">
+            <div>
+              <h2>Resolução por categoria</h2>
+              <p className="grande">{mediaResolucao}%</p>
+              <p className="mini" style={{ marginTop: 12, fontSize: 14 }}>Média de chamados resolvidos</p>
+            </div>
+            <ul className="legenda">
+              {categoriasResumo.map((categoria) => (
+                <li key={categoria.nome}>
+                  <i style={{ background: categoria.cor }}></i>
+                  <div><small>{categoria.nome}</small>{categoria.percentual}%</div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="colunas" role="img" aria-label="Resolução por categoria">
+            {categoriasResumo.map((categoria) => (
+              <div key={categoria.nome} style={{ background: categoria.fundo, height: 100 + categoria.percentual }}>
+                <span>{categoria.percentual}%</span>
+                <b style={{ height: 78, background: categoria.claro }}></b>
+              </div>
+            ))}
+          </div>
+        </section>
+

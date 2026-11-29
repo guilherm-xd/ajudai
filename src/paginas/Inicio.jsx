@@ -13,3 +13,33 @@ const tendencias = {
 
 const diasSemana = ["Seg", "Ter", "Qua", "Qui", "Sex"];
 
+function Rosca({ fatias, total }) {
+  const raio = 80;
+  const circunferencia = 2 * Math.PI * raio;
+  let acumulado = 0;
+  return (
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle className="fundoRosca" cx="100" cy="100" r={raio} fill="none" stroke="#e8ebf0" strokeWidth="28" />
+      {fatias.map((fatia) => {
+        const tamanho = total === 0 ? 0 : (fatia.valor / total) * circunferencia;
+        const deslocamento = -acumulado;
+        acumulado += tamanho;
+        return (
+          <circle
+            key={fatia.nome}
+            cx="100"
+            cy="100"
+            r={raio}
+            fill="none"
+            stroke={fatia.cor}
+            strokeWidth="28"
+            strokeDasharray={`${tamanho} ${circunferencia - tamanho}`}
+            strokeDashoffset={deslocamento}
+            transform="rotate(-90 100 100)"
+          />
+        );
+      })}
+    </svg>
+  );
+}
+

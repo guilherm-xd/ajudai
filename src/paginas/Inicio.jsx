@@ -176,3 +176,26 @@ function Inicio() {
           </div>
         </section>
 
+        <section className="cartao fluxo">
+          <div className="tituloLinha">
+            <h2 style={{ marginTop: 12 }}>Status dos chamados</h2>
+            <div className="alternar" role="radiogroup" aria-label="Exibir como">
+              <label><input type="radio" name="modo" value="soma" checked={modo === "soma"} onChange={() => setModo("soma")} />Σ</label>
+              <label><input type="radio" name="modo" value="percentual" checked={modo === "percentual"} onChange={() => setModo("percentual")} />%</label>
+            </div>
+          </div>
+          <div className="rosca" role="img" aria-label={`${total} chamados`}>
+            <Rosca fatias={fatias} total={total} />
+            <div className="roscaCentro"><b>{total}</b><span>chamados</span></div>
+          </div>
+          <div className="linhas">
+            {fatias.map((fatia, indice) => (
+              <div className="linhaBarra" key={fatia.nome}>
+                <span>{fatia.nome}</span>
+                <span>{mostrar(fatia.valor)}</span>
+                <div className="trilha"><i className={classesBarra[indice]} style={{ width: `${total === 0 ? 0 : (fatia.valor / total) * 100}%`, background: fatia.cor }}></i></div>
+              </div>
+            ))}
+          </div>
+        </section>
+

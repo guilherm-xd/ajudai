@@ -96,3 +96,56 @@ function Inicio() {
   const serie = tendencias[visao];
   const indiceDia = diasSemana.indexOf(dia);
 
+  function mostrar(valor) {
+    return modo === "soma" ? valor : `${total === 0 ? 0 : Math.round((valor / total) * 100)}%`;
+  }
+
+  return (
+    <>
+      <div className="cabecalho">
+        <div><h1>Visão geral do suporte</h1></div>
+        <Link className="botao escuro" to="/chamados/novo"><span aria-hidden="true">+</span> Novo chamado</Link>
+      </div>
+      <div className="grade g3">
+        <section className="cartao indicador">
+          <div className="topoCartao">
+            <span className="disco verde"><DiscoVerde /></span>
+            <h2>Chamados abertos</h2>
+            <Link className="disco" to="/chamados?grupo=abertos" aria-label="Ver chamados abertos">↗</Link>
+          </div>
+          <p className="numero">{abertos.length}</p>
+          <div className="rodape">
+            <span>Variação {variacoes[periodoAbertos]}</span>
+            <select className="selecao pilula" aria-label="Período" value={periodoAbertos} onChange={(evento) => setPeriodoAbertos(evento.target.value)}>
+              {Object.keys(variacoes).map((periodo) => <option key={periodo}>{periodo}</option>)}
+            </select>
+          </div>
+        </section>
+        <section className="cartao indicador">
+          <div className="topoCartao">
+            <span className="disco azul"><DiscoAzul /></span>
+            <h2>Chamados resolvidos</h2>
+            <Link className="disco" to="/chamados?grupo=resolvidos" aria-label="Ver chamados resolvidos">↗</Link>
+          </div>
+          <p className="numero">{resolvidos.length}</p>
+          <div className="rodape">
+            <span>Variação {variacoes[periodoResolvidos]}</span>
+            <select className="selecao pilula" aria-label="Período" value={periodoResolvidos} onChange={(evento) => setPeriodoResolvidos(evento.target.value)}>
+              {Object.keys(variacoes).map((periodo) => <option key={periodo}>{periodo}</option>)}
+            </select>
+          </div>
+        </section>
+        <section className="cartao indicador">
+          <div className="topoCartao">
+            <span className="disco rosa"><DiscoRosa /></span>
+            <h2>Equipe de suporte</h2>
+            <Link className="disco" to="/equipe" aria-label="Ver equipe">↗</Link>
+          </div>
+          <p className="numero">{tecnicos.length}</p>
+          <div className="rodape">
+            <span>Gerenciar técnicos</span>
+            <Link className="disco" to="/equipe/convidar" aria-label="Convidar técnico">+</Link>
+          </div>
+        </section>
+      </div>
+

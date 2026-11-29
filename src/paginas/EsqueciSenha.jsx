@@ -44,3 +44,4 @@ function EsqueciSenha() {
   );
 }
 
+export default EsqueciSenha;

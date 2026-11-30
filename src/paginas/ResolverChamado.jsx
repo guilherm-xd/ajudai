@@ -52,3 +52,4 @@ function ResolverChamado() {
   );
 }
 
+export default ResolverChamado;

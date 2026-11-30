@@ -1519,3 +1519,86 @@ select.entrada {
   }
 }
 
+.novo > .cartao,
+.corpoDetalhe .cartao {
+  margin-top: 0;
+}
+.disco svg path,
+.anel svg path {
+  fill: #fff;
+}
+.filtros .busca {
+  flex: 404 1 0;
+}
+.filtros select {
+  flex: 222 1 0;
+}
+.tabela .pessoa {
+  white-space: nowrap;
+}
+.tabela [role="row"] {
+  min-height: 57px;
+}
+.sub {
+  margin-top: 8px;
+}
+.acoesChamado .botao {
+  padding: 0 35px;
+}
+.textoCorpo {
+  max-width: 850px;
+}
+.tabela.equipeTab [role="row"] {
+  min-height: 72px;
+}
+.tabela.equipeTab [role="row"].cab {
+  min-height: 50px;
+}
+.tabela.equipeTab [role="row"] > * {
+  padding: 0 8px;
+}
+.tabela.equipeTab [role="row"]:not(.cab) > :nth-child(4) {
+  padding-left: 29px;
+}
+.tabela.equipeTab [role="row"]:not(.cab) > :nth-child(5) {
+  padding-left: 20px;
+}
+.tabela.equipeTab .num {
+  text-align: left;
+}
+
+.grade > .cartao,
+.kpiLinha > .cartao,
+.duas > .cartao,
+.painelInicio > .cartao,
+.coluna > .cartao,
+.perfil > .cartao,
+.novo > .cartao {
+  margin-top: 0;
+}
+.filtros.rel .seg {
+  flex: 0 0 235px;
+}
+.filtros.rel select {
+  flex: 0 0 290px;
+}
+.filtros.rel p {
+  flex: 1;
+}
+.grafico svg {
+  margin-top: 20px;
+}
+.tabelaSimples th:nth-child(1) {
+  width: 476px;
+}
+.tabelaSimples th:nth-child(2) {
+  width: 200px;
+}
+.tabelaSimples th:nth-child(3),
+.tabelaSimples th:nth-child(4) {
+  width: 210px;
+}
+.chave {
+  gap: 14px 0;
+}
+

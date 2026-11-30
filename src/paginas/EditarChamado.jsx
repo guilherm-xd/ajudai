@@ -35,3 +35,4 @@ function EditarChamado() {
   );
 }
 
+export default EditarChamado;

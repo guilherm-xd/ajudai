@@ -13,3 +13,4 @@ function NaoEncontrada() {
   );
 }
 
+export default NaoEncontrada;

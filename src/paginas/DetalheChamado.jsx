@@ -127,3 +127,34 @@ function DetalheChamado() {
           </form>
         </div>
 
+        <div className="coluna">
+          <section className="cartao largo detalhes">
+            <h2>Detalhes</h2>
+            <dl>
+              <dt>Solicitante</dt><dd>{chamado.solicitante}</dd>
+              <dt>Setor</dt><dd>{chamado.setor || "Não informado"}</dd>
+              <dt>Categoria</dt><dd>{chamado.categoria}</dd>
+              <dt>Responsável</dt><dd>{chamado.responsavel}</dd>
+              {chamado.patrimonio && (<><dt>Patrimônio</dt><dd>{chamado.patrimonio}</dd></>)}
+            </dl>
+            <div className="caixa">
+              <small>Prazo de atendimento</small>
+              <strong>{prazosPorPrioridade[chamado.prioridade]}</strong>
+            </div>
+          </section>
+          <form className="cartao largo" onSubmit={atualizar}>
+            <h2>Atualizar status</h2>
+            <div style={{ marginTop: 20, display: "grid", gap: 12 }}>
+              <select className="selecao entrada" aria-label="Status" value={novoStatus || chamado.status} onChange={(evento) => setNovoStatus(evento.target.value)}>
+                {statusLista.map((status) => <option key={status}>{status}</option>)}
+              </select>
+              <select className="selecao entrada" aria-label="Responsável" value={novoResponsavel || chamado.responsavel} onChange={(evento) => setNovoResponsavel(evento.target.value)}>
+                {!tecnicos.some((tecnico) => tecnico.nome === chamado.responsavel) && <option>{chamado.responsavel}</option>}
+                {tecnicos.map((tecnico) => <option key={tecnico.id}>{tecnico.nome}</option>)}
+              </select>
+              <button className="botao escuro bloco" type="submit">Salvar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+

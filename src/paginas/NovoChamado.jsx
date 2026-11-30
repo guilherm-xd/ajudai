@@ -44,3 +44,4 @@ function NovoChamado() {
   );
 }
 
+export default NovoChamado;

@@ -122,3 +122,4 @@ function ListaChamados() {
   );
 }
 
+export default ListaChamados;

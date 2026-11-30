@@ -172,3 +172,4 @@ function DetalheChamado() {
   );
 }
 
+export default DetalheChamado;

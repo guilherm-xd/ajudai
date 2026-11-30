@@ -84,3 +84,46 @@ function DetalheChamado() {
         </div>
       </div>
 
+      <div className="corpoDetalhe">
+        <div className="coluna">
+          <section className="cartao largo">
+            <h2>Descrição</h2>
+            <p className="textoCorpo">{chamado.descricao}</p>
+          </section>
+          <section className="cartao largo">
+            <h2>Histórico de atividades</h2>
+            <ol className="hist">
+              {chamado.atividades.map((atividade, indice) => (
+                <li key={indice}>
+                  <IconeAtividade tipo={atividade.tipo} />
+                  <div>
+                    {atividade.tipo === "comentario" ? (
+                      <>
+                        <p><b>{atividade.autor}</b> {atividade.interna ? "adicionou uma nota interna" : "comentou"}</p>
+                        <small>{atividade.data}</small>
+                        <p className="balao">{atividade.texto}</p>
+                      </>
+                    ) : (
+                      <>
+                        <p>{atividade.texto}</p>
+                        <small>{atividade.data}</small>
+                      </>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <form className="cartao largo" onSubmit={enviarComentario}>
+            <h2>Adicionar comentário</h2>
+            <textarea className="area" placeholder="Escreva uma atualização para o solicitante ou uma nota interna." aria-label="Comentário" value={comentario} onChange={(evento) => setComentario(evento.target.value)} />
+            <div className="fimComentario">
+              <label className="marcar">
+                <input type="checkbox" checked={notaInterna} onChange={(evento) => setNotaInterna(evento.target.checked)} />
+                Nota interna
+              </label>
+              <button className="botao escuro" type="submit" disabled={comentario.trim() === ""}>Enviar comentário</button>
+            </div>
+          </form>
+        </div>
+

@@ -1442,3 +1442,80 @@ select.entrada {
   text-decoration: underline;
 }
 
+@media (max-width: 1100px) {
+  .g3,
+  .g4,
+  .painelInicio,
+  .kpiLinha,
+  .duas,
+  .novo,
+  .perfil,
+  .corpoDetalhe {
+    grid-template-columns: 1fr;
+  }
+  .filtros {
+    flex-wrap: wrap;
+  }
+  .tabelaCartao {
+    overflow-x: auto;
+  }
+  .tabela {
+    min-width: 900px;
+  }
+  .acessoPainel {
+    grid-template-columns: 1fr;
+  }
+  .destaque {
+    min-height: 480px;
+  }
+}
+@media (max-width: 720px) {
+  .pagina {
+    margin: 0;
+    padding: 16px;
+    border-radius: 0;
+    min-height: 100vh;
+  }
+  .topo {
+    grid-template-columns: auto 1fr;
+    height: auto;
+    padding: 12px;
+    row-gap: 12px;
+    border-radius: 28px;
+  }
+  .menu {
+    grid-column: 1/-1;
+    order: 3;
+    overflow-x: auto;
+  }
+  h1 {
+    font-size: 30px;
+  }
+  .cabecalho {
+    flex-wrap: wrap;
+  }
+  .par,
+  .seg {
+    grid-template-columns: 1fr;
+    flex-wrap: wrap;
+  }
+  .formularioLogin {
+    width: 100%;
+  }
+  .destaque h1 {
+    font-size: 34px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .botao,
+  .menu a,
+  .icone {
+    transition: filter 0.15s;
+  }
+  .botao:hover,
+  .menu a:hover,
+  .icone:hover {
+    filter: brightness(0.94);
+  }
+}
+

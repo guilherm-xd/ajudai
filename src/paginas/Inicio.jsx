@@ -199,3 +199,35 @@ function Inicio() {
           </div>
         </section>
 
+        <section className="cartao fluxo">
+          <div className="tituloLinha">
+            <h2>Tendência de<br />atendimento</h2>
+            <select className="selecao pilula grande" aria-label="Período do gráfico" value={visao} onChange={(evento) => setVisao(evento.target.value)}>
+              {Object.keys(tendencias).map((opcao) => <option key={opcao}>{opcao}</option>)}
+            </select>
+          </div>
+          <div className="tendenciaCorpo">
+            <GraficoLinhas abertos={serie.abertos} resolvidos={serie.resolvidos} />
+            <div className="chips">
+              <span className="chip escuro">▪ {serie.abertos[indiceDia]} chamados abertos</span>
+              <span className="chip">▪ {serie.resolvidos[indiceDia]} resolvidos</span>
+            </div>
+            <div className="dias" role="radiogroup" aria-label="Dia">
+              {diasSemana.map((nome) => (
+                <label key={nome}>
+                  <input type="radio" name="dia" value={nome} checked={dia === nome} onChange={() => setDia(nome)} />
+                  {nome}
+                </label>
+              ))}
+            </div>
+          </div>
+          <div className="duplo">
+            <p>Tempo médio de<br />resposta<strong>1h 24m</strong></p>
+            <p>SLA em risco<strong>{slaEmRisco} chamados</strong></p>
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}
+

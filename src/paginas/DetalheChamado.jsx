@@ -14,3 +14,19 @@ function IconeAtividade({ tipo }) {
   return <span className="bola"><BolaAtribuicao /></span>;
 }
 
+function DetalheChamado() {
+  const { id } = useParams();
+  const { chamados, tecnicos, usuario, alterarChamado, setAviso } = usarApp();
+  const [comentario, setComentario] = useState("");
+  const [notaInterna, setNotaInterna] = useState(false);
+  const [novoStatus, setNovoStatus] = useState("");
+  const [novoResponsavel, setNovoResponsavel] = useState("");
+  const [confirmandoCancelamento, setConfirmandoCancelamento] = useState(false);
+  const navegar = useNavigate();
+  const chamado = chamados.find((item) => item.id === Number(id));
+
+  if (!chamado) return <Navigate to="/nao-encontrado" replace />;
+
+  const encerrado = ["Resolvido", "Fechado", "Cancelado"].includes(chamado.status);
+  const autor = usuario.nome || "Equipe de suporte";
+

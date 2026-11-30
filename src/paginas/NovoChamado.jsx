@@ -30,3 +30,17 @@ function NovoChamado() {
     navegar(`/chamados/aberto/${proximoId}`);
   }
 
+  return (
+    <>
+      <p className="migalha"><Link to="/chamados">Chamados</Link> / Novo chamado</p>
+      <div className="cabecalho">
+        <div>
+          <h1>Abrir novo chamado</h1>
+          <p className="sub">Preencha os dados abaixo. Campos com * são obrigatórios.</p>
+        </div>
+      </div>
+      <FormularioChamado textoBotao="Abrir chamado" destinoCancelar="/chamados" aoSalvar={salvar} />
+    </>
+  );
+}
+

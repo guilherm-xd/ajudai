@@ -110,3 +110,4 @@ function FormularioChamado({ chamadoInicial, textoBotao, destinoCancelar, aoSalv
   );
 }
 
+export default FormularioChamado;

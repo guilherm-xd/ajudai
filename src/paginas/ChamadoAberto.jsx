@@ -16,3 +16,4 @@ function ChamadoAberto() {
   );
 }
 
+export default ChamadoAberto;

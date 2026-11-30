@@ -34,3 +34,25 @@ function ListaChamados() {
     return true;
   });
 
+  const totalPaginas = Math.max(1, Math.ceil(filtrados.length / tamanhoPagina));
+  const paginaAtual = Math.min(pagina, totalPaginas);
+  const visiveis = porPagina(filtrados, paginaAtual, tamanhoPagina);
+  const inicio = filtrados.length === 0 ? 0 : (paginaAtual - 1) * tamanhoPagina + 1;
+  const fim = inicio + visiveis.length - (visiveis.length > 0 ? 1 : 0);
+
+  function mudar(funcao) {
+    return (evento) => {
+      funcao(evento.target.value);
+      setPagina(1);
+    };
+  }
+
+  function limparFiltros() {
+    setBusca("");
+    setStatus("");
+    setPrioridade("");
+    setCategoria("");
+    setPagina(1);
+    setParametros({});
+  }
+

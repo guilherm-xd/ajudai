@@ -30,3 +30,27 @@ function DetalheChamado() {
   const encerrado = ["Resolvido", "Fechado", "Cancelado"].includes(chamado.status);
   const autor = usuario.nome || "Equipe de suporte";
 
+  function enviarComentario(evento) {
+    evento.preventDefault();
+    if (comentario.trim() === "") return;
+    alterarChamado(chamado.id, {}, { tipo: "comentario", texto: comentario.trim(), data: agora(), autor, interna: notaInterna });
+    setComentario("");
+    setNotaInterna(false);
+    setAviso("Comentário enviado.");
+  }
+
+  function atualizar(evento) {
+    evento.preventDefault();
+    const statusFinal = novoStatus || chamado.status;
+    const responsavelFinal = novoResponsavel || chamado.responsavel;
+    if (statusFinal === chamado.status && responsavelFinal === chamado.responsavel) return;
+    const mudouStatus = statusFinal !== chamado.status;
+    const atividade = mudouStatus
+      ? { tipo: "status", texto: `Status alterado de ${chamado.status} para ${statusFinal}`, data: agora() }
+      : { tipo: "atribuicao", texto: `Atribuído a ${responsavelFinal}`, data: agora() };
+    alterarChamado(chamado.id, { status: statusFinal, responsavel: responsavelFinal }, atividade);
+    setNovoStatus("");
+    setNovoResponsavel("");
+    setAviso("Salvo.");
+  }
+

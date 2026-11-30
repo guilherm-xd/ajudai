@@ -158,3 +158,17 @@ function DetalheChamado() {
         </div>
       </div>
 
+      {confirmandoCancelamento && (
+        <Modal
+          titulo="Cancelar chamado?"
+          texto={`O chamado #${chamado.id} será marcado como cancelado. Você ainda poderá consultá-lo na lista.`}
+          textoConfirmar="Cancelar chamado"
+          perigo
+          aoConfirmar={cancelarChamado}
+          aoCancelar={() => setConfirmandoCancelamento(false)}
+        />
+      )}
+    </>
+  );
+}
+

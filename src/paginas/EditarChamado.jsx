@@ -21,3 +21,17 @@ function EditarChamado() {
     navegar(`/chamados/${chamado.id}`);
   }
 
+  return (
+    <>
+      <p className="migalha"><Link to="/chamados">Chamados</Link> / <Link to={`/chamados/${chamado.id}`}>#{chamado.id}</Link> / Editar</p>
+      <div className="cabecalho">
+        <div>
+          <h1>Editar chamado</h1>
+          <p className="sub">Atualize as informações do chamado #{chamado.id}.</p>
+        </div>
+      </div>
+      <FormularioChamado chamadoInicial={chamado} textoBotao="Salvar alterações" destinoCancelar={`/chamados/${chamado.id}`} aoSalvar={salvar} />
+    </>
+  );
+}
+

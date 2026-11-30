@@ -54,3 +54,33 @@ function DetalheChamado() {
     setAviso("Salvo.");
   }
 
+  function cancelarChamado() {
+    alterarChamado(chamado.id, { status: "Cancelado" }, { tipo: "status", texto: `Status alterado de ${chamado.status} para Cancelado`, data: agora() });
+    setConfirmandoCancelamento(false);
+    setAviso("Chamado cancelado.");
+    navegar("/chamados");
+  }
+
+  return (
+    <>
+      <p className="migalha"><Link to="/chamados">Chamados</Link> / #{chamado.id}</p>
+      <div className="cabecalho" style={{ display: "block", marginBottom: 0 }}>
+        <h1 style={{ maxWidth: 640 }}>{chamado.titulo}</h1>
+        <div className="meta">
+          <b className="mini">{chamado.prioridade}</b>
+          <b className="mini">{chamado.status}</b>
+          <span className="suave">Chamado #{chamado.id} · aberto {chamado.abertura.toLowerCase().replace("hoje, ", "hoje às ").replace("ontem, ", "ontem às ")}</span>
+        </div>
+        <div className="acoesChamado">
+          {encerrado ? (
+            <span className="botao vazio suave">Chamado {chamado.status.toLowerCase()}</span>
+          ) : (
+            <Link className="botao vazio" to={`/chamados/${chamado.id}/resolver`}>Marcar como resolvido</Link>
+          )}
+          <Link className="botao branco" to={`/chamados/${chamado.id}/editar`}>Editar chamado</Link>
+          {chamado.status !== "Cancelado" && (
+            <button className="botao perigo" type="button" onClick={() => setConfirmandoCancelamento(true)}>Cancelar chamado</button>
+          )}
+        </div>
+      </div>
+

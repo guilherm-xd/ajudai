@@ -48,3 +48,4 @@ function RevisarSolicitacao() {
   );
 }
 
+export default RevisarSolicitacao;

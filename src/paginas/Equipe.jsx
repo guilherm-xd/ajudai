@@ -17,3 +17,18 @@ export function contarChamados(chamados, tecnico) {
   return { emAberto, resolvidos };
 }
 
+function Equipe() {
+  const { tecnicos, chamados, solicitacoes } = usarApp();
+  const [busca, setBusca] = useState("");
+  const [especialidade, setEspecialidade] = useState("");
+  const [disponibilidade, setDisponibilidade] = useState("");
+  const [pagina, setPagina] = useState(1);
+
+  const filtrados = tecnicos.filter((tecnico) => {
+    const termo = busca.trim().toLowerCase();
+    if (termo && !`${tecnico.nome} ${tecnico.email}`.toLowerCase().includes(termo)) return false;
+    if (especialidade && tecnico.especialidade !== especialidade) return false;
+    if (disponibilidade && tecnico.disponibilidade !== disponibilidade) return false;
+    return true;
+  });
+

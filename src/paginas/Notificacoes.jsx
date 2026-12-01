@@ -81,3 +81,4 @@ function Notificacoes() {
   );
 }
 
+export default Notificacoes;

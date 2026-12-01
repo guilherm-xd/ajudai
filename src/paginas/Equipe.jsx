@@ -32,3 +32,17 @@ function Equipe() {
     return true;
   });
 
+  const totalPaginas = Math.max(1, Math.ceil(filtrados.length / tamanhoPagina));
+  const paginaAtual = Math.min(pagina, totalPaginas);
+  const visiveis = porPagina(filtrados, paginaAtual, tamanhoPagina);
+  const disponiveis = tecnicos.filter((tecnico) => tecnico.disponibilidade === "Disponível").length;
+  const emAtendimento = tecnicos.filter((tecnico) => tecnico.disponibilidade === "Em atendimento").length;
+  const pendentes = solicitacoes.filter((solicitacao) => solicitacao.status === "Pendente").length;
+
+  function mudar(funcao) {
+    return (evento) => {
+      funcao(evento.target.value);
+      setPagina(1);
+    };
+  }
+

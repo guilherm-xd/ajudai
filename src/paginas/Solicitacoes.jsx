@@ -49,3 +49,4 @@ function Solicitacoes() {
   );
 }
 
+export default Solicitacoes;

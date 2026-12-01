@@ -55,3 +55,29 @@ function Notificacoes() {
           <p className="rodapeLista">Você está em dia com as atualizações anteriores.</p>
         </section>
 
+        <aside>
+          <section className="cartao">
+            <h2>Sua caixa de entrada</h2>
+            <p className="numeroGrande">{notificacoes.length}</p>
+            <p>notificações</p>
+            <p className="sub">Acompanhe atribuições, comentários e mudanças de status em um só lugar.</p>
+            <button className="botao branco bloco" type="button" onClick={() => setAba("naoLidas")}>Ver apenas não lidas</button>
+          </section>
+          <section className="cartao">
+            <h2>Como você recebe avisos</h2>
+            <div className="linhaAviso">
+              <div><strong>No aplicativo</strong><p className="sub">Novidades aparecem nesta central.</p></div>
+              <span className="estadoAviso">Ativado</span>
+            </div>
+            <div className="linhaAviso">
+              <div><strong>Por e-mail</strong><p className="sub">Receba as atualizações importantes no seu e-mail corporativo.</p></div>
+              <span className="estadoAviso">{configuracoes.emailAtualizacoes ? "Ativado" : "Desativado"}</span>
+            </div>
+          </section>
+          <p className="sub">As notificações lidas continuam disponíveis no histórico.</p>
+        </aside>
+      </div>
+    </>
+  );
+}
+

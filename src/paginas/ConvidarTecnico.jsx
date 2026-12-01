@@ -46,3 +46,35 @@ function ConvidarTecnico() {
     );
   }
 
+  return (
+    <>
+      <p className="migalha"><Link to="/equipe">Equipe</Link> / Convidar técnico</p>
+      <div className="cabecalho"><div><h1>Convidar técnico</h1><p className="sub">O técnico receberá um convite por e-mail.</p></div></div>
+      <form className="cartao formulario cartaoUnico" style={{ padding: 32 }} onSubmit={enviar} noValidate>
+        <div className="blocoCampo">
+          <label className="rotulo" htmlFor="campoNome">Nome completo *</label>
+          <input className={classe("nome")} id="campoNome" name="nome" value={dados.nome} onChange={mudar} placeholder="Nome do técnico" />
+          {erros.nome && <p className="erro visivel" role="alert">{erros.nome}</p>}
+        </div>
+        <div className="blocoCampo">
+          <label className="rotulo" htmlFor="campoEmail">E-mail corporativo *</label>
+          <input className={classe("email")} id="campoEmail" name="email" type="email" value={dados.email} onChange={mudar} placeholder="nome@empresa.com.br" />
+          {erros.email && <p className="erro visivel" role="alert">{erros.email}</p>}
+        </div>
+        <div className="blocoCampo">
+          <label className="rotulo" htmlFor="campoEspecialidade">Especialidade *</label>
+          <select className={`selecao ${classe("especialidade")}`} id="campoEspecialidade" name="especialidade" value={dados.especialidade} onChange={mudar}>
+            <option value="">Selecione a especialidade</option>
+            {categorias.map((categoria) => <option key={categoria}>{categoria}</option>)}
+          </select>
+          {erros.especialidade && <p className="erro visivel" role="alert">{erros.especialidade}</p>}
+        </div>
+        <div className="acoesForm">
+          <Link className="botao" to="/equipe">Cancelar</Link>
+          <button className="botao escuro" type="submit">Enviar convite</button>
+        </div>
+      </form>
+    </>
+  );
+}
+

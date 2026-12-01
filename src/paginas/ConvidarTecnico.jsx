@@ -14,3 +14,18 @@ function ConvidarTecnico() {
     setDados({ ...dados, [evento.target.name]: evento.target.value });
   }
 
+  function enviar(evento) {
+    evento.preventDefault();
+    const novosErros = {};
+    if (dados.nome.trim().length < 3) novosErros.nome = "Informe o nome do técnico.";
+    if (!emailValido(dados.email.trim())) novosErros.email = "Digite um e-mail válido.";
+    else if (tecnicos.some((tecnico) => tecnico.email === dados.email.trim().toLowerCase())) novosErros.email = "Este e-mail já está na equipe.";
+    if (!dados.especialidade) novosErros.especialidade = "Selecione a especialidade.";
+    setErros(novosErros);
+    if (Object.keys(novosErros).length > 0) return;
+    const proximoId = tecnicos.reduce((maior, tecnico) => Math.max(maior, tecnico.id), 0) + 1;
+    setTecnicos([...tecnicos, { id: proximoId, nome: dados.nome.trim(), email: dados.email.trim().toLowerCase(), especialidade: dados.especialidade, disponibilidade: "Convite pendente", resolvidosAnteriores: 0 }]);
+    setAviso("Convite enviado.");
+    setEnviado(true);
+  }
+

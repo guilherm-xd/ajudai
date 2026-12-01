@@ -1929,3 +1929,165 @@ button.icone {
   stroke: #2d323d;
 }
 
+@media (max-width: 720px) {
+  .menu {
+    display: none;
+  }
+  .topo {
+    grid-template-columns: 1fr auto;
+  }
+  .botaoMenu {
+    display: grid;
+  }
+  .pagina {
+    padding-bottom: 104px;
+  }
+  .navInferior {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 10;
+    display: flex;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 32px;
+    background: var(--branco);
+    box-shadow: 0 8px 30px rgba(17, 19, 24, 0.2);
+  }
+  .navInferior a,
+  .navInferior button {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    height: 48px;
+    border-radius: 24px;
+    font-size: 14px;
+    background: var(--painel);
+  }
+  .navInferior a[aria-current] {
+    background: var(--tinta);
+    color: #fff;
+  }
+  [data-tema="escuro"] .navInferior a[aria-current] {
+    background: #f3f4f6;
+    color: #111318;
+  }
+  .gaveta {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    display: flex;
+    background: rgba(17, 19, 24, 0.5);
+  }
+  .gaveta nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(300px, 85%);
+    padding: 24px 16px;
+    background: var(--branco);
+  }
+  .gaveta nav a,
+  .gaveta nav button {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 24px;
+    background: var(--painel);
+    text-align: left;
+  }
+  .gaveta nav a[aria-current] {
+    background: var(--tinta);
+    color: #fff;
+  }
+  .gaveta .fechar {
+    flex: 1;
+  }
+  .tabela {
+    min-width: 0;
+  }
+  .tabela .cab {
+    display: none;
+  }
+  .tabela [role="row"] {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px 0;
+    row-gap: 6px;
+  }
+  .tabela [role="row"] > * {
+    padding: 0 16px;
+  }
+  .tabela [role="row"] > :first-child,
+  .tabela [role="row"] > :nth-child(2) {
+    grid-column: 1/-1;
+  }
+  .tabela.equipeTab [role="row"] > :nth-child(n) {
+    padding-left: 16px;
+  }
+  .rodapeTabela {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .acoesChamado,
+  .acoesForm,
+  .linhaAcoes {
+    flex-wrap: wrap;
+  }
+  .acoesChamado .botao {
+    flex: 1;
+    padding: 0 16px;
+  }
+  .meta {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .rosca {
+    margin-top: 16px;
+  }
+  .cabecalho .botao {
+    padding: 0 20px;
+  }
+  .destaque h1 {
+    margin-top: 32px;
+  }
+  .blocos {
+    display: none;
+  }
+  .destaque {
+    min-height: 0;
+    padding-bottom: 36px;
+  }
+  .acessoPainel {
+    padding: 12px;
+  }
+  .formularioLogin {
+    margin-left: 0;
+    padding: 24px;
+  }
+  .filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filtros .busca,
+  .filtros select {
+    flex: none;
+  }
+  .tabelaSimples th:nth-child(n) {
+    width: auto;
+  }
+  .perfil .botoes {
+    flex-direction: column;
+  }
+  .perfil .botao.escuro {
+    flex: none;
+  }
+  .chave {
+    grid-template-columns: 1fr;
+  }
+  .duplo {
+    gap: 24px;
+  }
+}
+

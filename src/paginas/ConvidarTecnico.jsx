@@ -29,3 +29,20 @@ function ConvidarTecnico() {
     setEnviado(true);
   }
 
+  function classe(campo) {
+    return `entrada ${erros[campo] ? "invalida" : ""}`;
+  }
+
+  if (enviado) {
+    return (
+      <section className="cartao cartaoCentral">
+        <h1>Convite enviado</h1>
+        <p className="suave">{dados.nome} receberá um e-mail em {dados.email} para ativar o acesso.</p>
+        <div className="linhaAcoes">
+          <Link className="botao escuro" to="/equipe">Voltar para a equipe</Link>
+          <button className="botao" type="button" onClick={() => { setDados({ nome: "", email: "", especialidade: "" }); setEnviado(false); }}>Convidar outro</button>
+        </div>
+      </section>
+    );
+  }
+

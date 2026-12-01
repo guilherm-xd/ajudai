@@ -78,3 +78,4 @@ function ConvidarTecnico() {
   );
 }
 
+export default ConvidarTecnico;

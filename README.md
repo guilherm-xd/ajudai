@@ -31,3 +31,6 @@ Conta de teste: suporte@ajudai.com / ajudai123
 - src/hooks: useArmazenamento
 - src/dados: dados iniciais
 
+## Publicação
+
+npm run build gera a pasta dist. O redirecionamento para o index.html já está configurado para Vercel e Netlify.

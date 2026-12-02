@@ -48,3 +48,31 @@ function Relatorios() {
   const maximo = Math.max(1, ...recebidosPorDia, ...resolvidosPorDia) * 1.2;
   const pontos = (serie) => serie.map((valor, indice) => `${40 + indice * 100},${170 - (valor / maximo) * 150}`).join(" ");
 
+  const linhasStatus = [
+    { nome: "Resolvidos", valor: resolvidos, classe: "" },
+    { nome: "Em andamento", valor: emAndamento, classe: "rosa" },
+    { nome: "Aguardando", valor: aguardando, classe: "azul" },
+  ];
+
+  const desempenho = categorias.map((nome) => {
+    const daCategoria = filtrados.filter((chamado) => chamado.categoria === nome);
+    const feitos = daCategoria.filter(foiResolvido).length;
+    return { nome, recebidos: daCategoria.length, resolvidos: feitos, taxa: percentual(feitos, daCategoria.length), tempo: temposMedios[nome] };
+  });
+
+  function exportar(evento) {
+    evento.preventDefault();
+    const base = tipo === "Resumo"
+      ? desempenho.map((linha) => ({ categoria: linha.nome, recebidos: linha.recebidos, resolvidos: linha.resolvidos, taxaResolucao: `${linha.taxa}%`, tempoMedio: linha.tempo }))
+      : filtrados.map((chamado) => ({ numero: chamado.id, titulo: chamado.titulo, categoria: chamado.categoria, solicitante: chamado.solicitante, prioridade: chamado.prioridade, status: chamado.status, responsavel: chamado.responsavel, abertura: chamado.abertura }));
+    if (formato === "JSON") {
+      baixarArquivo("relatorio-ajudai.json", JSON.stringify(base, null, 2), "application/json");
+    } else {
+      const colunas = Object.keys(base[0] || { vazio: "" });
+      const linhas = base.map((linha) => colunas.map((coluna) => `"${String(linha[coluna]).replace(/"/g, '""')}"`).join(";"));
+      baixarArquivo("relatorio-ajudai.csv", "\ufeff" + [colunas.join(";"), ...linhas].join("\n"), "text/csv;charset=utf-8");
+    }
+    setExportando(false);
+    setAviso("Relatório baixado.");
+  }
+

@@ -1108,3 +1108,188 @@ h2 {
   border-bottom: 0;
 }
 
+.novo {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 20px;
+  align-items: start;
+}
+.novo .formulario {
+  padding: 32px;
+}
+.novo label.rotulo {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.par {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.blocoCampo {
+  margin-bottom: 24px;
+}
+.entrada {
+  height: 52px;
+  border-radius: 26px;
+  font-size: 16px;
+}
+select.entrada {
+  padding-right: 44px;
+}
+.ajuda {
+  margin-top: 12px;
+  padding-left: 12px;
+  font-size: 13px;
+  color: var(--suave);
+}
+.erro {
+  display: none;
+  margin-top: 12px;
+  padding-left: 12px;
+  font-size: 13px;
+  color: var(--vermelho);
+}
+.entrada:user-invalid {
+  box-shadow: inset 0 0 0 2px var(--vermelho);
+}
+.entrada:user-invalid ~ .erro {
+  display: block;
+}
+.novo textarea.entrada {
+  height: 152px;
+  padding: 20px;
+  border-radius: 28px;
+  resize: vertical;
+  align-items: flex-start;
+  display: block;
+}
+.acoesForm {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--linha);
+}
+.lateral {
+  padding: 28px;
+}
+.lateral .topoCartao {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.lateral h2 {
+  font-size: 20px;
+  line-height: 1;
+}
+.anel {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--azul);
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.25) inset;
+  flex: none;
+}
+.prazos {
+  margin: 20px 0;
+}
+.prazos li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+  padding: 0 0 0 13px;
+}
+.prazos b {
+  font-size: 13px;
+}
+.prazos span {
+  font-size: 22px;
+  font-weight: 300;
+}
+.nota {
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--painel);
+  font-size: 14px;
+  color: var(--suave);
+  line-height: 1.1;
+}
+.nota b {
+  color: #2d3340;
+}
+
+.perfil {
+  display: grid;
+  grid-template-columns: 850fr 418fr;
+  gap: 20px;
+  align-items: start;
+}
+.perfil .cartao {
+  margin: 0;
+}
+.perfil .entrada {
+  height: 44px;
+  border-radius: 22px;
+  font-size: 15px;
+}
+.perfil .rotulo {
+  font-size: 14px;
+  margin-bottom: 6px;
+  display: block;
+  color: var(--tinta);
+}
+.perfil .par {
+  margin-top: 16px;
+}
+.perfil h2 {
+  margin-bottom: 4px;
+}
+.perfil .nota {
+  display: block;
+  margin-top: 16px;
+  padding: 13px 13px;
+  border-radius: 16px;
+}
+.perfil .botoes {
+  display: flex;
+  gap: 20px;
+  margin-top: 16px;
+}
+.perfil .botao {
+  height: 44px;
+  padding: 0 44px;
+}
+.perfil .botao.escuro {
+  flex: 0 0 310px;
+}
+.chave {
+  display: grid;
+  grid-template-columns: 161px 1fr;
+  gap: 6px;
+  margin-top: 16px;
+  align-items: baseline;
+}
+.chave dt {
+  font-size: 14px;
+  color: var(--suave);
+}
+.chave dd {
+  font-size: 16px;
+}
+.perfil .lateral .botao {
+  margin-top: 16px;
+  width: 100%;
+}
+.perfil .lateral .botao + .botao {
+  margin-top: 12px;
+}
+.semPad {
+  margin-left: 0;
+}
+

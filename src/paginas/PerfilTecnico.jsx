@@ -90,3 +90,4 @@ function PerfilTecnico() {
   );
 }
 
+export default PerfilTecnico;

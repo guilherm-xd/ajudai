@@ -925,3 +925,186 @@ h2 {
   background: var(--tinta);
 }
 
+.cartao.numerico {
+  height: 135px;
+  padding: 20px 22px;
+}
+.numerico p:first-child {
+  font-size: 16px;
+  color: var(--suave);
+}
+.numerico .numero {
+  margin-top: 4px;
+  font-size: 48px;
+}
+.numerico p:last-child {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--suave);
+}
+.equipe .cartao {
+  margin-top: 0;
+}
+.blocoResumo {
+  margin-bottom: 20px;
+}
+.filtros.compacto {
+  padding: 14px 16px;
+}
+.filtros.compacto .limpar {
+  font-size: 13px;
+}
+.tabela.equipeTab [role="row"] {
+  min-height: 72px;
+}
+.tabela.equipeTab .pessoa {
+  gap: 12px;
+}
+.tabela.equipeTab .avatar {
+  width: 38px;
+  height: 38px;
+}
+.tabela.equipeTab .nome {
+  font-size: 16px;
+}
+.tabela.equipeTab .email {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--suave);
+}
+.tabela.equipeTab .num {
+  font-size: 16px;
+  text-align: center;
+}
+.selo {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.selo.ok {
+  background: #dcfce7;
+  color: var(--verdeEscuro);
+}
+.selo.ocupado {
+  background: #fde0ee;
+  color: var(--urgente);
+}
+.selo.fora {
+  background: #e8ebf0;
+  color: #374151;
+}
+
+.seg {
+  display: flex;
+  gap: 12px;
+}
+.seg.escuroAtivo label {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--painel);
+  text-align: center;
+}
+.seg label:has(:checked) {
+  background: var(--tinta);
+  color: #fff;
+}
+.seg.mat label {
+  flex: 0 0 auto;
+  padding: 0 32px;
+}
+.seg.larga label {
+  flex: 1;
+  height: 52px;
+}
+.kpiLinha {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.kpiLinha .cartao {
+  height: 135px;
+  padding: 20px 20px;
+}
+.kpiLinha .numero {
+  font-size: 48px;
+  margin-top: 4px;
+}
+.kpiLinha p:first-child {
+  color: var(--suave);
+}
+.kpiLinha p:last-child {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--suave);
+}
+.duas {
+  display: grid;
+  grid-template-columns: 824fr 443fr;
+  gap: 21px;
+  margin-bottom: 20px;
+}
+.legendaLinha {
+  display: flex;
+  gap: 56px;
+  font-size: 14px;
+}
+.grafTopo {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.azulT {
+  color: var(--azulEscuro);
+}
+.verdeT {
+  color: var(--verdeEscuro);
+}
+.grafico svg {
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+}
+.statusLista {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 28px;
+}
+.statusLista .linhaBarra {
+  margin-right: 24px;
+  font-size: 15px;
+}
+.statusLista .linhaBarra span:first-child {
+  font-weight: 700;
+}
+.tabelaSimples {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+.tabelaSimples th {
+  padding: 6px 0;
+  font-weight: 400;
+  color: var(--suave);
+  border-bottom: 1px solid var(--linha);
+}
+.tabelaSimples td {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--linha);
+  line-height: 1.3;
+}
+.tabelaSimples tr:last-child td {
+  border-bottom: 0;
+}
+

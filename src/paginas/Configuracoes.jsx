@@ -56,3 +56,17 @@ function Configuracoes() {
             <p className="sub">Fuso horário: Brasília (UTC−03:00) · Idioma: Português (Brasil)</p>
           </section>
 
+          <section className="cartao" id="sla">
+            <h2>Atendimento e SLA</h2>
+            <p className="sub">Defina o prazo de atendimento para cada prioridade</p>
+            <table className="tabelaSla">
+              <thead><tr><th>Prioridade</th><th>Prazo de atendimento</th></tr></thead>
+              <tbody>
+                {Object.keys(prazosPorPrioridade).map((prioridade) => (
+                  <tr key={prioridade}><td><b>{prioridade}</b></td><td><span className="campoPrazo">{prazosPorPrioridade[prioridade]}</span></td></tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="sub">Os prazos são exibidos ao abrir um novo chamado.</p>
+          </section>
+

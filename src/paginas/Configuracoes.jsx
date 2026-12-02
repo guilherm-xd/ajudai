@@ -39,3 +39,20 @@ function Configuracoes() {
           </div>
         </aside>
 
+        <div className="colunaConfiguracoes">
+          <section className="cartao" id="geral">
+            <h2>Geral</h2>
+            <p className="sub">Informações utilizadas pela sua central de suporte</p>
+            <div className="duasColunas">
+              <div>
+                <label className="rotulo" htmlFor="nomeAmbiente">Nome do ambiente</label>
+                <input className="entrada" id="nomeAmbiente" value={rascunho.nomeAmbiente} onChange={(evento) => mudar("nomeAmbiente", evento.target.value)} />
+              </div>
+              <div>
+                <label className="rotulo" htmlFor="emailAtendimento">E-mail de atendimento</label>
+                <input className="entrada" id="emailAtendimento" type="email" value={rascunho.emailAtendimento} onChange={(evento) => mudar("emailAtendimento", evento.target.value)} />
+              </div>
+            </div>
+            <p className="sub">Fuso horário: Brasília (UTC−03:00) · Idioma: Português (Brasil)</p>
+          </section>
+

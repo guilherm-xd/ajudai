@@ -1832,3 +1832,262 @@ button.icone {
   color: #fff;
 }
 
+[data-tema="escuro"] {
+  --fundo: #07080b;
+  --painel: #171a21;
+  --branco: #20242d;
+  --tinta: #f3f4f6;
+  --suave: #a3aab8;
+  --linha: #2d323d;
+  --azulEscuro: #8fb0ff;
+  --verdeEscuro: #86efac;
+  --alerta: #fcd57c;
+  --urgente: #ff9ac6;
+}
+[data-tema="escuro"] .pagina,
+[data-tema="escuro"] .acessoPainel {
+  box-shadow: none;
+}
+[data-tema="escuro"] .botao.escuro,
+[data-tema="escuro"] .menu a[aria-current],
+[data-tema="escuro"] .paginas a[aria-current],
+[data-tema="escuro"] .paginas button[aria-current],
+[data-tema="escuro"] .seg label:has(:checked),
+[data-tema="escuro"] .chip.escuro,
+[data-tema="escuro"] .aviso,
+[data-tema="escuro"] .pular:focus {
+  background: #f3f4f6;
+  color: #111318;
+}
+[data-tema="escuro"] .botao.branco,
+[data-tema="escuro"] .chip,
+[data-tema="escuro"] .alternar label:has(:checked),
+[data-tema="escuro"] .dias label:has(:checked) {
+  background: #2d323d;
+  color: #f3f4f6;
+}
+[data-tema="escuro"] .destaque {
+  background: #0d0f14;
+}
+[data-tema="escuro"] .textoCorpo,
+[data-tema="escuro"] .hist .balao,
+[data-tema="escuro"] .nota b {
+  color: #d6dae2;
+}
+[data-tema="escuro"] .hist .bola {
+  background: #2d323d;
+}
+[data-tema="escuro"] .hist li:not(:last-child)::before {
+  background: #3a404c;
+}
+[data-tema="escuro"] .selo.ok {
+  background: #12351f;
+  color: #86efac;
+}
+[data-tema="escuro"] .selo.ocupado,
+[data-tema="escuro"] .alertaErro,
+[data-tema="escuro"] .selo.recusado {
+  background: #4a1530;
+  color: #ff9ac6;
+}
+[data-tema="escuro"] .selo.fora {
+  background: #2d323d;
+  color: #d6dae2;
+}
+[data-tema="escuro"] .selo.pendente {
+  background: #4a3a10;
+  color: #fcd57c;
+}
+[data-tema="escuro"] .selo.azul {
+  background: #1b2c55;
+  color: #8fb0ff;
+}
+[data-tema="escuro"] .alertaOk {
+  background: #12351f;
+  color: #86efac;
+}
+[data-tema="escuro"] .formularioLogin,
+[data-tema="escuro"] .modal {
+  background: #20242d;
+}
+[data-tema="escuro"] .bolaAmarelo,
+[data-tema="escuro"] .bola.amarelo {
+  background: #4a3a10;
+}
+[data-tema="escuro"] .bola.roseClaro {
+  background: #4a1530;
+}
+[data-tema="escuro"] .marcar input,
+[data-tema="escuro"] .interruptor input {
+  background: #3a404c;
+}
+[data-tema="escuro"] .disco svg path,
+[data-tema="escuro"] .anel svg path {
+  fill: #fff;
+}
+[data-tema="escuro"] .rosca svg circle.fundoRosca {
+  stroke: #2d323d;
+}
+
+@media (max-width: 720px) {
+  .menu {
+    display: none;
+  }
+  .topo {
+    grid-template-columns: 1fr auto;
+  }
+  .botaoMenu {
+    display: grid;
+  }
+  .pagina {
+    padding-bottom: 104px;
+  }
+  .navInferior {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 10;
+    display: flex;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 32px;
+    background: var(--branco);
+    box-shadow: 0 8px 30px rgba(17, 19, 24, 0.2);
+  }
+  .navInferior a,
+  .navInferior button {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    height: 48px;
+    border-radius: 24px;
+    font-size: 14px;
+    background: var(--painel);
+  }
+  .navInferior a[aria-current] {
+    background: var(--tinta);
+    color: #fff;
+  }
+  [data-tema="escuro"] .navInferior a[aria-current] {
+    background: #f3f4f6;
+    color: #111318;
+  }
+  .gaveta {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    display: flex;
+    background: rgba(17, 19, 24, 0.5);
+  }
+  .gaveta nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(300px, 85%);
+    padding: 24px 16px;
+    background: var(--branco);
+  }
+  .gaveta nav a,
+  .gaveta nav button {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 24px;
+    background: var(--painel);
+    text-align: left;
+  }
+  .gaveta nav a[aria-current] {
+    background: var(--tinta);
+    color: #fff;
+  }
+  .gaveta .fechar {
+    flex: 1;
+  }
+  .tabela {
+    min-width: 0;
+  }
+  .tabela .cab {
+    display: none;
+  }
+  .tabela [role="row"] {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px 0;
+    row-gap: 6px;
+  }
+  .tabela [role="row"] > * {
+    padding: 0 16px;
+  }
+  .tabela [role="row"] > :first-child,
+  .tabela [role="row"] > :nth-child(2) {
+    grid-column: 1/-1;
+  }
+  .tabela.equipeTab [role="row"] > :nth-child(n) {
+    padding-left: 16px;
+  }
+  .rodapeTabela {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .acoesChamado,
+  .acoesForm,
+  .linhaAcoes {
+    flex-wrap: wrap;
+  }
+  .acoesChamado .botao {
+    flex: 1;
+    padding: 0 16px;
+  }
+  .meta {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .rosca {
+    margin-top: 16px;
+  }
+  .cabecalho .botao {
+    padding: 0 20px;
+  }
+  .destaque h1 {
+    margin-top: 32px;
+  }
+  .blocos {
+    display: none;
+  }
+  .destaque {
+    min-height: 0;
+    padding-bottom: 36px;
+  }
+  .acessoPainel {
+    padding: 12px;
+  }
+  .formularioLogin {
+    margin-left: 0;
+    padding: 24px;
+  }
+  .filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filtros .busca,
+  .filtros select {
+    flex: none;
+  }
+  .tabelaSimples th:nth-child(n) {
+    width: auto;
+  }
+  .perfil .botoes {
+    flex-direction: column;
+  }
+  .perfil .botao.escuro {
+    flex: none;
+  }
+  .chave {
+    grid-template-columns: 1fr;
+  }
+  .duplo {
+    gap: 24px;
+  }
+}
+

@@ -13,3 +13,24 @@ function diasAtras(abertura) {
   return Math.max(0, 11 - dia);
 }
 
+function foiResolvido(chamado) {
+  return ["Resolvido", "Fechado"].includes(chamado.status);
+}
+
+function Relatorios() {
+  const { chamados, tecnicos, setAviso } = usarApp();
+  const [periodo, setPeriodo] = useState("Últimos 7 dias");
+  const [categoria, setCategoria] = useState("");
+  const [tecnico, setTecnico] = useState("");
+  const [exportando, setExportando] = useState(false);
+  const [tipo, setTipo] = useState("Resumo");
+  const [formato, setFormato] = useState("CSV");
+
+  const filtrados = chamados.filter((chamado) => {
+    if (chamado.status === "Cancelado") return false;
+    if (diasAtras(chamado.abertura) > periodos[periodo]) return false;
+    if (categoria && chamado.categoria !== categoria) return false;
+    if (tecnico && chamado.responsavel !== tecnico) return false;
+    return true;
+  });
+

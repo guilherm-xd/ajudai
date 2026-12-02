@@ -31,3 +31,62 @@ function PerfilTecnico() {
     navegar("/equipe");
   }
 
+  return (
+    <>
+      <p className="migalha"><Link to="/equipe">Equipe</Link> / {tecnico.nome}</p>
+      <div className="cabecalho">
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          <span className={`avatar avatarGrande ${corDoAvatar(tecnico.nome)}`}>{pegarIniciais(tecnico.nome)}</span>
+          <div>
+            <h1>{tecnico.nome}</h1>
+            <p className="sub">{tecnico.email}</p>
+          </div>
+        </div>
+        <button className="botao perigo" type="button" onClick={() => setRemovendo(true)}>Remover técnico</button>
+      </div>
+      <div className="perfil">
+        <section className="cartao">
+          <h2>Chamados atribuídos</h2>
+          {atribuidos.length === 0 ? (
+            <p className="suave" style={{ marginTop: 16 }}>Nenhum chamado atribuído no momento.</p>
+          ) : (
+            <ul className="listaSimples" style={{ marginTop: 16 }}>
+              {atribuidos.map((chamado) => (
+                <li key={chamado.id}>
+                  <div><Link className="sublinhado" to={`/chamados/${chamado.id}`}>#{chamado.id} {chamado.titulo}</Link><small>{chamado.abertura}</small></div>
+                  <b className="mini">{chamado.status}</b>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+        <section className="cartao lateral">
+          <h2>Dados do técnico</h2>
+          <dl className="chave">
+            <dt>Especialidade</dt><dd>{tecnico.especialidade}</dd>
+            <dt>Em aberto</dt><dd>{contagem.emAberto}</dd>
+            <dt>Resolvidos</dt><dd>{contagem.resolvidos}</dd>
+            <dt>Situação</dt><dd><span className={`selo ${classeSelo(tecnico.disponibilidade)}`}>{tecnico.disponibilidade}</span></dd>
+          </dl>
+          <label className="rotulo" htmlFor="campoDisponibilidade" style={{ display: "block", marginTop: 20, marginBottom: 6, fontSize: 14 }}>Disponibilidade</label>
+          <select className="selecao entrada" id="campoDisponibilidade" value={tecnico.disponibilidade} onChange={mudarDisponibilidade}>
+            <option>Disponível</option>
+            <option>Em atendimento</option>
+            <option>Convite pendente</option>
+          </select>
+        </section>
+      </div>
+      {removendo && (
+        <Modal
+          titulo="Remover técnico?"
+          texto={`${tecnico.nome} sairá da equipe e seus chamados ficarão sem responsável.`}
+          textoConfirmar="Remover"
+          perigo
+          aoConfirmar={remover}
+          aoCancelar={() => setRemovendo(false)}
+        />
+      )}
+    </>
+  );
+}
+

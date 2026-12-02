@@ -70,3 +70,28 @@ function Configuracoes() {
             <p className="sub">Os prazos são exibidos ao abrir um novo chamado.</p>
           </section>
 
+          <section className="cartao" id="preferencias">
+            <h2>Preferências</h2>
+            <label className="interruptor">
+              <span>Notificações por e-mail<small>Avisar sobre atribuições, comentários e mudanças de status</small></span>
+              <input type="checkbox" checked={rascunho.emailAtualizacoes} onChange={(evento) => mudar("emailAtualizacoes", evento.target.checked)} />
+            </label>
+            <label className="interruptor">
+              <span>Distribuição automática<small>Distribuir novos chamados entre os técnicos disponíveis</small></span>
+              <input type="checkbox" checked={rascunho.distribuicaoAutomatica} onChange={(evento) => mudar("distribuicaoAutomatica", evento.target.checked)} />
+            </label>
+          </section>
+
+          <div className="rodapeConfiguracoes">
+            <p className="sub">As alterações serão aplicadas aos novos atendimentos.</p>
+            <div className="linhaAcoes">
+              <button className="botao" type="button" onClick={() => setRascunho(padrao)}>Cancelar</button>
+              <button className="botao escuro" type="submit">Salvar alterações</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </>
+  );
+}
+

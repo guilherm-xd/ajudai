@@ -34,3 +34,17 @@ function Relatorios() {
     return true;
   });
 
+  const total = filtrados.length;
+  const resolvidos = filtrados.filter(foiResolvido).length;
+  const emAndamento = filtrados.filter((chamado) => chamado.status === "Em andamento").length;
+  const aguardando = filtrados.filter((chamado) => chamado.status === "Aguardando").length;
+  const emRisco = filtrados.filter((chamado) => !foiResolvido(chamado) && ["Crítica", "Alta"].includes(chamado.prioridade)).length;
+  const percentual = (parte, todo) => (todo === 0 ? 0 : Math.round((parte / todo) * 100));
+  const dentroSla = total === 0 ? 100 : 100 - percentual(emRisco, total);
+
+  const dias = [6, 5, 4, 3, 2, 1, 0];
+  const recebidosPorDia = dias.map((dia) => filtrados.filter((chamado) => diasAtras(chamado.abertura) === dia).length);
+  const resolvidosPorDia = dias.map((dia) => filtrados.filter((chamado) => diasAtras(chamado.abertura) === dia && foiResolvido(chamado)).length);
+  const maximo = Math.max(1, ...recebidosPorDia, ...resolvidosPorDia) * 1.2;
+  const pontos = (serie) => serie.map((valor, indice) => `${40 + indice * 100},${170 - (valor / maximo) * 150}`).join(" ");
+

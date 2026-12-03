@@ -8,8 +8,11 @@ function NovoChamado() {
   const navegar = useNavigate();
 
   function salvar(dados) {
-    const proximoId = chamados.reduce((maior, chamado) => Math.max(maior, chamado.id), 0) + 1;
-    const tecnico = tecnicos.find((item) => item.especialidade === dados.categoria);
+    const proximoId =
+      chamados.reduce((maior, chamado) => Math.max(maior, chamado.id), 0) + 1;
+    const tecnico = tecnicos.find(
+      (item) => item.especialidade === dados.categoria,
+    );
     const responsavel = tecnico ? tecnico.nome : "Sem responsável";
     const novo = {
       ...dados,
@@ -21,25 +24,45 @@ function NovoChamado() {
       abertura: agora(),
       responsavel,
       atividades: [
-        { tipo: "abertura", texto: `${dados.solicitante.trim()} abriu o chamado`, data: agora() },
-        { tipo: "atribuicao", texto: `Atribuído a ${responsavel}`, data: agora() },
+        {
+          tipo: "abertura",
+          texto: `${dados.solicitante.trim()} abriu o chamado`,
+          data: agora(),
+        },
+        {
+          tipo: "atribuicao",
+          texto: `Atribuído a ${responsavel}`,
+          data: agora(),
+        },
       ],
     };
     setChamados([novo, ...chamados]);
-    adicionarNotificacao(`Chamado #${proximoId} aberto`, novo.titulo, `/chamados/${proximoId}`);
+    adicionarNotificacao(
+      `Chamado #${proximoId} aberto`,
+      novo.titulo,
+      `/chamados/${proximoId}`,
+    );
     navegar(`/chamados/aberto/${proximoId}`);
   }
 
   return (
     <>
-      <p className="migalha"><Link to="/chamados">Chamados</Link> / Novo chamado</p>
+      <p className="migalha">
+        <Link to="/chamados">Chamados</Link> / Novo chamado
+      </p>
       <div className="cabecalho">
         <div>
           <h1>Abrir novo chamado</h1>
-          <p className="sub">Preencha os dados abaixo. Campos com * são obrigatórios.</p>
+          <p className="sub">
+            Preencha os dados abaixo. Campos com * são obrigatórios.
+          </p>
         </div>
       </div>
-      <FormularioChamado textoBotao="Abrir chamado" destinoCancelar="/chamados" aoSalvar={salvar} />
+      <FormularioChamado
+        textoBotao="Abrir chamado"
+        destinoCancelar="/chamados"
+        aoSalvar={salvar}
+      />
     </>
   );
 }

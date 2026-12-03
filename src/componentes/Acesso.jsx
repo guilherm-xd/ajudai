@@ -7,9 +7,18 @@ function Acesso({ titulo, texto, children }) {
   return (
     <div className="acesso">
       <div className="acessoPainel">
-        <button className="icone" type="button" aria-label="Alternar tema claro e escuro" onClick={alternarTema}><IconeTema /></button>
+        <button
+          className="icone"
+          type="button"
+          aria-label="Alternar tema claro e escuro"
+          onClick={alternarTema}
+        >
+          <IconeTema />
+        </button>
         <section className="destaque">
-          <Link className="logoTexto" to="/login">ajuda<i>i</i></Link>
+          <Link className="logoTexto" to="/login">
+            ajuda<i>i</i>
+          </Link>
           <h1>{titulo}</h1>
           <p>{texto}</p>
           <div className="blocos" aria-hidden="true">

@@ -12,5 +12,5 @@ createRoot(document.getElementById("raiz")).render(
         <App />
       </ProvedorApp>
     </BrowserRouter>
-  </StrictMode>
+  </StrictMode>,
 );

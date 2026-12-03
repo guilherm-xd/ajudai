@@ -38,47 +38,109 @@ function Perfil() {
   return (
     <>
       <p className="migalha">Minha conta / Meu perfil</p>
-      <div className="cabecalho"><div><h1>Meu perfil</h1><p className="sub">Mantenha seus dados de contato atualizados.</p></div></div>
+      <div className="cabecalho">
+        <div>
+          <h1>Meu perfil</h1>
+          <p className="sub">Mantenha seus dados de contato atualizados.</p>
+        </div>
+      </div>
       <div className="perfil">
-        <form className="cartao" style={{ padding: 28 }} onSubmit={salvar} noValidate>
+        <form
+          className="cartao"
+          style={{ padding: 28 }}
+          onSubmit={salvar}
+          noValidate
+        >
           <h2>Dados pessoais</h2>
-          {erro && <p className="alertaErro" role="alert" style={{ marginTop: 12 }}>{erro}</p>}
+          {erro && (
+            <p className="alertaErro" role="alert" style={{ marginTop: 12 }}>
+              {erro}
+            </p>
+          )}
           <div className="par">
             <div>
-              <label className="rotulo" htmlFor="campoNome">Nome completo</label>
-              <input className="entrada" id="campoNome" value={nome} onChange={(evento) => setNome(evento.target.value)} placeholder="Seu nome" />
+              <label className="rotulo" htmlFor="campoNome">
+                Nome completo
+              </label>
+              <input
+                className="entrada"
+                id="campoNome"
+                value={nome}
+                onChange={(evento) => setNome(evento.target.value)}
+                placeholder="Seu nome"
+              />
             </div>
             <div>
-              <label className="rotulo" htmlFor="campoEmail">E-mail corporativo · somente leitura</label>
-              <input className="entrada" id="campoEmail" value={usuario.email} readOnly />
+              <label className="rotulo" htmlFor="campoEmail">
+                E-mail corporativo · somente leitura
+              </label>
+              <input
+                className="entrada"
+                id="campoEmail"
+                value={usuario.email}
+                readOnly
+              />
             </div>
           </div>
           <div className="par">
             <div>
-              <label className="rotulo" htmlFor="campoSetor">Setor · somente leitura</label>
-              <input className="entrada" id="campoSetor" value={usuario.setor} readOnly />
+              <label className="rotulo" htmlFor="campoSetor">
+                Setor · somente leitura
+              </label>
+              <input
+                className="entrada"
+                id="campoSetor"
+                value={usuario.setor}
+                readOnly
+              />
             </div>
             <div>
-              <label className="rotulo" htmlFor="campoTelefone">Telefone (opcional)</label>
-              <input className="entrada" id="campoTelefone" type="tel" value={telefone} onChange={(evento) => setTelefone(evento.target.value)} placeholder="(00) 00000-0000" />
+              <label className="rotulo" htmlFor="campoTelefone">
+                Telefone (opcional)
+              </label>
+              <input
+                className="entrada"
+                id="campoTelefone"
+                type="tel"
+                value={telefone}
+                onChange={(evento) => setTelefone(evento.target.value)}
+                placeholder="(00) 00000-0000"
+              />
             </div>
           </div>
-          <p className="nota">Para alterar seu e-mail corporativo ou seu setor, entre em contato com um administrador.</p>
+          <p className="nota">
+            Para alterar seu e-mail corporativo ou seu setor, entre em contato
+            com um administrador.
+          </p>
           <div className="botoes">
-            <button className="botao" type="button" onClick={cancelar}>Cancelar</button>
-            <button className="botao escuro" type="submit">Salvar alterações</button>
+            <button className="botao" type="button" onClick={cancelar}>
+              Cancelar
+            </button>
+            <button className="botao escuro" type="submit">
+              Salvar alterações
+            </button>
           </div>
         </form>
         <section className="cartao lateral">
           <h2>Acesso à conta</h2>
           <dl className="chave">
-            <dt>Perfil</dt><dd>Solicitante</dd>
-            <dt>Ambiente</dt><dd>ajudai</dd>
+            <dt>Perfil</dt>
+            <dd>Solicitante</dd>
+            <dt>Ambiente</dt>
+            <dd>ajudai</dd>
           </dl>
-          <p className="nota">Use uma senha exclusiva e não compartilhe seu acesso.</p>
-          <Link className="botao" to="/seguranca/senha">Alterar senha</Link>
-          <Link className="botao" to="/seguranca">Segurança</Link>
-          <button className="botao perigo" type="button" onClick={sair}>Sair da conta</button>
+          <p className="nota">
+            Use uma senha exclusiva e não compartilhe seu acesso.
+          </p>
+          <Link className="botao" to="/seguranca/senha">
+            Alterar senha
+          </Link>
+          <Link className="botao" to="/seguranca">
+            Segurança
+          </Link>
+          <button className="botao perigo" type="button" onClick={sair}>
+            Sair da conta
+          </button>
         </section>
       </div>
     </>

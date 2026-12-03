@@ -66,12 +66,14 @@ O objetivo principal foi praticar lógica de programação e desenvolvimento fro
 
 ## Projeto Online
 
-Acesse o projeto diretamente pelo navegador:
-https://ajudai-senai.vercel.app/
+Acesse o projeto diretamente pelo navegador:  
+ https://ajudai-senai.vercel.app/
+
+---
 
 ## Protótipo
 
-Veja o protótipo das telas no Figma:
+Veja o protótipo das telas no Figma:  
 https://www.figma.com/proto/Z4Ygmfm5TqVd71TgajVuG4/ajudai?node-id=0-1&t=i3MRhgm8QHzkns0w-1
 
 ---

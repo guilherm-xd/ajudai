@@ -9,7 +9,9 @@ export function corDoAvatar(nome) {
 export function pegarIniciais(nome) {
   const partes = nome.trim().split(" ").filter(Boolean);
   if (partes.length === 0) return "?";
-  return partes.length === 1 ? partes[0][0].toUpperCase() : (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+  return partes.length === 1
+    ? partes[0][0].toUpperCase()
+    : (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
 }
 
 export function emailValido(email) {

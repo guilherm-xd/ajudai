@@ -4,6 +4,8 @@
 
 Feito para equipes de suporte que precisam controlar prioridades, prazos e responsáveis, com indicadores em tempo real, relatórios exportáveis e tema claro e escuro.
 
+<img width="1910" height="1078" alt="image" src="https://github.com/user-attachments/assets/387b0b70-3a5a-4d6c-b181-c5f4de0011bf" />
+
 ---
 
 ## Sobre o Projeto

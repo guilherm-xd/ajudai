@@ -106,9 +106,7 @@ svg {
   gap: 10px;
   justify-self: start;
   height: 44px;
-  padding: 0 24px 0 0;
-  border-radius: 22px;
-  background: var(--painel);
+  padding: 0;
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.2px;
@@ -2333,4 +2331,61 @@ button.icone {
   .duasColunas {
     grid-template-columns: 1fr;
   }
+}
+
+.transicaoPagina {
+  animation: aparecerPagina 300ms ease-out;
+}
+@keyframes aparecerPagina {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.tabela [role="row"] > * {
+  text-align: center;
+  justify-content: center;
+}
+.tabela .pessoa {
+  justify-content: center;
+}
+.selo,
+.selo.ok,
+.selo.ocupado,
+.selo.fora,
+.selo.pendente,
+.selo.recusado,
+.selo.azul,
+[data-tema="escuro"] .selo,
+[data-tema="escuro"] .selo.ok,
+[data-tema="escuro"] .selo.ocupado,
+[data-tema="escuro"] .selo.fora,
+[data-tema="escuro"] .selo.pendente,
+[data-tema="escuro"] .selo.recusado,
+[data-tema="escuro"] .selo.azul {
+  background: none;
+  padding: 0;
+  height: auto;
+  border-radius: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .transicaoPagina {
+    animation: none;
+  }
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.graficoCorpo {
+  position: relative;
+  height: 220px;
+  margin: 16px 0;
 }

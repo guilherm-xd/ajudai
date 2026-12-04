@@ -4,7 +4,11 @@ function Paginacao({ pagina, totalPaginas, aoMudar }) {
 
   return (
     <nav className="paginas" aria-label="Paginação">
-      <button type="button" disabled={pagina === 1} onClick={() => aoMudar(pagina - 1)}>
+      <button
+        type="button"
+        disabled={pagina === 1}
+        onClick={() => aoMudar(pagina - 1)}
+      >
         Anterior
       </button>
       {numeros.map((numero) => (
@@ -17,7 +21,11 @@ function Paginacao({ pagina, totalPaginas, aoMudar }) {
           {numero}
         </button>
       ))}
-      <button type="button" disabled={pagina === totalPaginas} onClick={() => aoMudar(pagina + 1)}>
+      <button
+        type="button"
+        disabled={pagina === totalPaginas}
+        onClick={() => aoMudar(pagina + 1)}
+      >
         Próxima
       </button>
     </nav>

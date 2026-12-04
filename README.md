@@ -50,6 +50,16 @@ O objetivo principal foi praticar lógica de programação e desenvolvimento fro
 
 ---
 
+## APIs e bibliotecas
+
+- BrasilAPI (feriados): cálculo do prazo dos chamados em dias úteis.
+- EmailJS: envio do código de verificação, do e-mail de boas-vindas e do link de recuperação de senha.
+- RandomUser: fotos dos avatares.
+- Chart.js: gráfico de chamados no painel inicial.
+- jsPDF: exportação de relatórios em PDF.
+
+---
+
 ## Como Usar
 
 1. Abra o link do projeto no navegador: https://ajudai-senai.vercel.app/
